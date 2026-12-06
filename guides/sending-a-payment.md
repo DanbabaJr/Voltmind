@@ -1,0 +1,63 @@
+# Sending Your First Payment (Testnet)
+
+This guide sends XLM between two accounts on the Stellar test network. Testnet funds have no real value.
+
+## Before you start
+
+- Node.js installed
+- Two testnet accounts, both funded with Friendbot
+- The Stellar JavaScript SDK: `npm install @stellar/stellar-sdk`
+
+Never use a real account's secret key in practice code.
+
+## Example
+
+```js
+import * as StellarSdk from "@stellar/stellar-sdk";
+
+const server = new StellarSdk.Horizon.Server(
+  "https://horizon-testnet.stellar.org"
+);
+
+const source = StellarSdk.Keypair.fromSecret("YOUR_TESTNET_SECRET_KEY");
+const destination = "DESTINATION_PUBLIC_KEY";
+
+const account = await server.loadAccount(source.publicKey());
+
+const tx = new StellarSdk.TransactionBuilder(account, {
+  fee: StellarSdk.BASE_FEE,
+  networkPassphrase: StellarSdk.Networks.TESTNET,
+})
+  .addOperation(
+    StellarSdk.Operation.payment({
+      destination,
+      asset: StellarSdk.Asset.native(),
+      amount: "10",
+    })
+  )
+  .setTimeout(30)
+  .build();
+
+tx.sign(source);
+
+const result = await server.submitTransaction(tx);
+console.log("Transaction hash:", result.hash);
+```
+
+## What each part does
+
+- **loadAccount:** fetches the account's current sequence number.
+- **TransactionBuilder:** builds the transaction with a fee and the correct network.
+- **payment operation:** sends 10 XLM to the destination.
+- **sign and submit:** proves you own the account and sends the transaction to the network.
+
+## If it fails
+
+- The destination account must exist, or the payment must be at least the minimum balance.
+- The source account needs enough XLM to cover the amount, the fee, and its reserve.
+- Make sure the network passphrase matches the network you are using.
+
+## Learn more
+
+- https://developers.stellar.org
+- https://lab.stellar.org

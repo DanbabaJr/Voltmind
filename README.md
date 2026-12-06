@@ -1,2 +1,17 @@
-# Voltmind
-voltmind is a free resource hub for people who want to work in AI training and data annotation. It has simple guides on roles like AI Trainer, Data Annotator, and Search Quality Rater, including how to pass assessments and write good English responses. It is maintained by an electrical engineer in Nigeria, and anyone is welcome to contribute.
+# voltmind
+
+Beginner-friendly guides, examples, and tutorials for building on Stellar and Soroban.
+
+## About
+
+voltmind helps new developers get started with the Stellar network. It collects simple, practical docs and code examples on wallets, assets, payments, and Soroban smart contracts.
+
+## What you'll find here
+
+- Step-by-step guides for Stellar basics
+- Example snippets for payments and wallet connection
+- Soroban starter notes for new contract developers
+
+## Contributing
+
+Corrections and new guides are welcome. Open an issue or submit a pull request.

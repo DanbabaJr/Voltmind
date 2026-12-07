@@ -30,8 +30,7 @@ StellarSdk.Operation.changeTrust({
 
 If you leave out `limit`, the SDK uses the maximum limit.
 
-Creating a trustline was tested on the Stellar testnet in December 2026 with @stellar/stellar-sdk 17.5.0 and Node.js 24. Removing a trustline (setting the limit to "0") has not been tested yet.
-
+Creating and removing a trustline were tested on the Stellar testnet in December 2026 with @stellar/stellar-sdk 17.5.0 and Node.js 24.
 ## Removing a trustline
 
 Set the limit to `"0"`. The account's balance of that asset must be zero first.

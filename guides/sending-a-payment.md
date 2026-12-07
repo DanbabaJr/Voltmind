@@ -3,7 +3,7 @@
 This guide sends XLM between two accounts on the Stellar test network. Testnet funds have no real value.
 
 ## Before you start
-
+Tested on the Stellar testnet in December 2026 with @stellar/stellar-sdk 17.5.0 and Node.js 24.
 - Node.js installed
 - Two testnet accounts, both funded with Friendbot
 - The Stellar JavaScript SDK: `npm install @stellar/stellar-sdk`

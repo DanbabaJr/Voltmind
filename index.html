@@ -76,7 +76,28 @@
       <p class="safety-note"><span>ⓘ</span> This explorer is read-only. It never asks for secret keys, signs transactions, or moves funds. Data may be delayed by the public Horizon service.</p>
     </section>
 
-    <section class="section learn-section" id="learn">
+
+    <section class="section lifecycle-section" id="transaction-flow">
+      <div class="section-heading">
+        <div><div class="eyebrow">FROM INTENT TO LEDGER</div><h2>See a transaction happen<span class="heading-period">.</span></h2></div>
+        <p>Step through the lifecycle of a Stellar transaction. Select each stage to see what the network and your app are doing.</p>
+      </div>
+      <div class="lifecycle-panel">
+        <div class="lifecycle-steps" role="group" aria-label="Transaction lifecycle steps">
+          <button class="flow-step active" type="button" data-step="0" aria-pressed="true"><span>01</span><b>Build</b></button>
+          <button class="flow-step" type="button" data-step="1" aria-pressed="false"><span>02</span><b>Sign</b></button>
+          <button class="flow-step" type="button" data-step="2" aria-pressed="false"><span>03</span><b>Submit</b></button>
+          <button class="flow-step" type="button" data-step="3" aria-pressed="false"><span>04</span><b>Validate</b></button>
+          <button class="flow-step" type="button" data-step="4" aria-pressed="false"><span>05</span><b>Confirm</b></button>
+        </div>
+        <div class="lifecycle-detail" aria-live="polite">
+          <div class="lifecycle-number" id="flow-number">01</div>
+          <div><div class="result-subtitle" id="flow-kicker">PREPARE THE ENVELOPE</div><h3 id="flow-title">Build the transaction</h3><p id="flow-description">Your app loads the source account sequence number, chooses a fee, sets the network passphrase and adds one or more operations. The result is an unsigned transaction envelope.</p><span class="flow-code" id="flow-code">TransactionBuilder → addOperation() → build()</span></div>
+        </div>
+        <div class="lifecycle-controls"><span id="flow-progress">STEP 1 OF 5</span><div><button type="button" id="flow-prev" disabled>← Previous</button><button type="button" id="flow-next">Next step →</button></div></div>
+      </div>
+    </section>
+\n    <section class="section learn-section" id="learn">
       <div class="section-heading">
         <div><div class="eyebrow">YOUR STELLAR STARTING POINT</div><h2>Learn by building<span class="heading-period">.</span></h2></div>
         <p>Follow a simple path from first principles to your first testnet transaction. Each guide links concepts to official documentation.</p>

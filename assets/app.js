@@ -494,7 +494,7 @@
       lines.push(
         "",
         "  const transaction = builder.setTimeout(180).build();",
-        '  console.log("Unsigned transaction XDR:", transaction.toXDR());',
+        '  console.log("Unsigned transaction XDR:", transaction.toXdr());',
         "  return transaction;",
         "}",
         "",

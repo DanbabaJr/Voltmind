@@ -49,3 +49,14 @@ export const operationDetails = (operation) => {
   }
   return details;
 };
+
+export const estimateMinimumBalance = (account, baseReserveInStroops) => {
+  const baseReserve = Number(baseReserveInStroops) / 10000000;
+  if (!Number.isFinite(baseReserve) || baseReserve <= 0) return null;
+  const subentries = Number(account?.subentry_count ?? 0);
+  const sponsoring = Number(account?.num_sponsoring ?? 0);
+  const sponsored = Number(account?.num_sponsored ?? 0);
+  if (![subentries, sponsoring, sponsored].every(Number.isFinite)) return null;
+  const reserveUnits = Math.max(0, 2 + subentries + sponsoring - sponsored);
+  return { baseReserveXlm: baseReserve, reserveUnits, minimumBalanceXlm: reserveUnits * baseReserve };
+};

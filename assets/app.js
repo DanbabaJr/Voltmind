@@ -74,7 +74,7 @@
     const operations = operationsResult._embedded?.records || [];
     const native = balances.find((balance) => balance.asset_type === "native");
     const trustlines = balances.filter((balance) => balance.asset_type !== "native");
-    const reserve = (1 + Number(account.subentry_count || 0)) * 0.5;
+    const reserve = (2 + Number(account.subentry_count || 0)) * 0.5;
     const balanceRows = balances.map((balance) => {
       const asset = balance.asset_type === "native" ? "XLM" : (balance.asset_code || "Asset") + " · " + shortKey(balance.asset_issuer);
       return '<tr><td><span class="asset-name">' + escapeHtml(asset) + '</span></td><td>' + escapeHtml(number(balance.balance)) + '</td></tr>';
@@ -88,7 +88,7 @@
       '<div class="metric"><span>Sequence number</span><strong>' + escapeHtml(account.sequence || "—") + '</strong></div>' +
       '<div class="metric"><span>Subentries</span><strong>' + escapeHtml(account.subentry_count ?? "0") + '</strong></div>' +
       '<div class="metric"><span>Trustlines / assets</span><strong>' + trustlines.length + '</strong></div>' +
-      '<div class="metric"><span>Base reserve estimate*</span><strong>' + number(reserve, 2) + ' XLM</strong></div>' +
+      '<div class="metric"><span>Minimum balance estimate*</span><strong>' + number(reserve, 2) + ' XLM</strong></div>' +
       '<div class="metric"><span>Signers</span><strong>' + (account.signers || []).length + '</strong></div></div>' +
       '<div class="result-subtitle">ACCOUNT BALANCES</div>' +
       (balanceRows ? '<table class="data-table"><thead><tr><th>Asset</th><th>Balance</th></tr></thead><tbody>' + balanceRows + '</tbody></table>' : '<p class="result-address">No balances returned.</p>') +
@@ -96,7 +96,7 @@
       (txRows ? '<table class="data-table"><thead><tr><th>Transaction</th><th>Created</th><th>Operations</th></tr></thead><tbody>' + txRows + '</tbody></table>' : '<p class="result-address">No transactions found for this account.</p>') +
       '<div class="result-subtitle">RECENT OPERATIONS</div>' +
       (opRows ? '<table class="data-table"><thead><tr><th>Operation</th><th>Status</th><th>Created</th></tr></thead><tbody>' + opRows + '</tbody></table>' : '<p class="result-address">No operations found.</p>') +
-      '<p class="result-address">*Reserve estimate uses the 0.5 XLM base reserve documented when this guide was written. Network parameters can change; verify current values before relying on it.</p>' +
+      '<p class="result-address">*Estimate uses a 0.5 XLM base reserve and (2 + subentries) base reserves. Network parameters can change; verify current values before relying on it. Network parameters can change; verify current values before relying on it.</p>' +
       '<a class="result-link" href="https://stellar.expert/explorer/testnet/account/' + encodeURIComponent(publicKey) + '" target="_blank" rel="noreferrer">Open in Stellar Expert ↗</a>';
     results.hidden = false;
     setMessage("Account data loaded from Stellar testnet Horizon.", "success");

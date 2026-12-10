@@ -6,7 +6,7 @@ Voltmind is an open-source, beginner-friendly learning hub for the Stellar ecosy
 
 ## Explore Voltmind
 
-The project includes a responsive landing page, an interactive testnet explorer, a transaction lifecycle visualizer, a short knowledge check, a no-signing payment code builder, an in-browser XDR inspector and a nine-guide documentation library and a public [development roadmap](ROADMAP.md). Open `index.html` locally, or visit the GitHub Pages deployment after Pages is enabled for this repository.
+The project includes a responsive landing page, an interactive testnet explorer, a transaction lifecycle visualizer, a short knowledge check, a no-signing payment code builder, an in-browser XDR inspector and an eleven-guide documentation library and a public [development roadmap](ROADMAP.md). Open `index.html` locally, or visit the GitHub Pages deployment after Pages is enabled for this repository.
 
 - **Account explorer:** inspect public account balances, sequence number, subentries, signers, trustlines, recent transactions and operations, with paginated transaction history.
 - **Transaction explorer:** inspect transaction status, ledger, fee, source account, memo and included operations.
@@ -28,6 +28,8 @@ The project includes a responsive landing page, an interactive testnet explorer,
 - [Payment Code Builder](guides/payment-code-builder.md): how to generate and run an unsigned testnet payment example.
 - [Transaction XDR](guides/transaction-xdr.md): serialize, decode and inspect transaction envelopes with SDK v17.
 - [Soroban Starter](guides/soroban-starter.md): the Rust, Stellar CLI, WASM and RPC smart-contract learning path.
+- [Create and Fund an Account](guides/account-creation.md): generate a keypair and fund a new testnet account using the CLI or JavaScript.
+- [Issue a Test Asset](guides/asset-issuance.md): create a trustline and distribute a test asset using the JavaScript SDK.
 
 The complete documentation index, reading order and guide contribution instructions are in [guides/README.md](guides/README.md). Every guide is linked from the website under **Learn by building**.
 

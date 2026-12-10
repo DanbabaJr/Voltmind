@@ -27,3 +27,31 @@ jobs:
         run: node scripts/check-docs.mjs
       - name: Check JavaScript examples across all guides
         run: node scripts/check-doc-examples.mjs
+
+  browser-smoke:
+    name: Browser smoke tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22.12.0"
+      - name: Install Playwright
+        run: |
+          npm install --no-save playwright@1.57.0
+          npx playwright install --with-deps chromium
+      - name: Start local static server
+        run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 > /tmp/voltmind-http.log 2>&1 &
+          for attempt in $(seq 1 20); do
+            if curl --silent --fail http://127.0.0.1:4173/ > /dev/null; then
+              exit 0
+            fi
+            sleep 1
+          done
+          cat /tmp/voltmind-http.log
+          exit 1
+      - name: Verify explorer and learning interactions in Chromium
+        run: node scripts/browser-smoke.mjs

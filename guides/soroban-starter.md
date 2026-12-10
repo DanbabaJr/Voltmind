@@ -181,3 +181,14 @@ Use a dedicated testnet keypair. Never paste a secret key into Voltmind, a publi
 - [Deploy to testnet](https://developers.stellar.org/docs/build/smart-contracts/getting-started/deploy-to-testnet)
 - [Stellar CLI](https://developers.stellar.org/docs/tools/developer-tools)
 - [JavaScript SDK](https://stellar.github.io/js-stellar-sdk/)
+
+## Quick check
+
+**What is the role of WASM in a Soroban contract workflow?**
+
+<details>
+<summary>Reveal answer</summary>
+
+The Rust contract is compiled to WebAssembly (WASM), which is the deployable contract artifact.
+
+</details>

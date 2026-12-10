@@ -4,21 +4,21 @@ This is the complete documentation index. The guides are linked from the Voltmin
 
 ## Start here: learn the fundamentals
 
-1. [What is Stellar?](what-is-stellar.md) — network fundamentals, XLM, accounts, assets and Soroban.
-2. [Stellar Accounts Explained](stellar-accounts.md) — public and secret keys, account creation, reserves, sequence numbers and signers.
-3. [Sending Your First Payment (Testnet)](sending-a-payment.md) — build, sign and submit a testnet XLM payment using the JavaScript SDK.
-4. [Trustlines Explained](trustlines.md) — how accounts opt in to issued assets and manage trustline reserves.
-5. [Stellar Glossary](glossary.md) — quick definitions and important distinctions.
+- **1.** [What is Stellar?](what-is-stellar.md) — network fundamentals, XLM, accounts, assets and Soroban.
+- **2.** [Stellar Accounts Explained](stellar-accounts.md) — public and secret keys, account creation, reserves, sequence numbers and signers.
+- **3.** [Sending Your First Payment (Testnet)](sending-a-payment.md) — build, sign and submit a testnet XLM payment using the JavaScript SDK.
+- **4.** [Trustlines Explained](trustlines.md) — how accounts opt in to issued assets and manage trustline reserves.
+- **5.** [Stellar Glossary](glossary.md) — quick definitions and important distinctions.
 
 ## Use the Voltmind tools
 
-6. [Explorer Reference](explorer-reference.md) — account and transaction lookup, paginated history, error handling and safety.
-7. [Payment Code Builder](payment-code-builder.md) — generate unsigned testnet payment code, run it locally and understand its limits.
-8. [Transaction XDR](transaction-xdr.md) — serialize and decode transaction envelopes with the current JavaScript SDK API.
+- **6.** [Explorer Reference](explorer-reference.md) — account and transaction lookup, paginated history, error handling and safety.
+- **7.** [Payment Code Builder](payment-code-builder.md) — generate unsigned testnet payment code, run it locally and understand its limits.
+- **8.** [Transaction XDR](transaction-xdr.md) — serialize and decode transaction envelopes with the current JavaScript SDK API.
 
 ## Continue into smart contracts
 
-9. [Soroban Starter](soroban-starter.md) — Rust, Stellar CLI, WASM, testnet deployment and Soroban RPC.
+- **9.** [Soroban Starter](soroban-starter.md) — Rust, Stellar CLI, WASM, testnet deployment and Soroban RPC.
 
 ## Official documentation
 

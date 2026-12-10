@@ -6,7 +6,7 @@ Voltmind is an open-source, beginner-friendly learning hub for the Stellar ecosy
 
 ## Explore Voltmind
 
-The project includes a responsive landing page, an interactive testnet explorer, a transaction lifecycle visualizer, a short knowledge check, a no-signing payment code builder and a public [development roadmap](ROADMAP.md). Open `index.html` locally, or visit the GitHub Pages deployment after Pages is enabled for this repository.
+The project includes a responsive landing page, an interactive testnet explorer, a transaction lifecycle visualizer, a short knowledge check, a no-signing payment code builder, a nine-guide documentation library and a public [development roadmap](ROADMAP.md). Open `index.html` locally, or visit the GitHub Pages deployment after Pages is enabled for this repository.
 
 - **Account explorer:** inspect public account balances, sequence number, subentries, signers, trustlines, recent transactions and operations, with paginated transaction history.
 - **Transaction explorer:** inspect transaction status, ledger, fee, source account, memo and included operations.
@@ -23,8 +23,12 @@ The project includes a responsive landing page, an interactive testnet explorer,
 - [Sending Your First Payment (Testnet)](guides/sending-a-payment.md): send 10 XLM between two testnet accounts with the JavaScript SDK.
 - [Trustlines Explained](guides/trustlines.md): what a trustline is, what it costs, and how to create or remove one.
 - [Stellar Glossary](guides/glossary.md): plain-English definitions for common Stellar terms.
+- [Explorer Reference](guides/explorer-reference.md): how to use account and transaction lookup, pagination, and troubleshoot errors.
+- [Payment Code Builder](guides/payment-code-builder.md): how to generate and run an unsigned testnet payment example.
+- [Transaction XDR](guides/transaction-xdr.md): serialize, decode and inspect transaction envelopes with SDK v17.
+- [Soroban Starter](guides/soroban-starter.md): the Rust, Stellar CLI, WASM and RPC smart-contract learning path.
 
-The suggested reading order is in [guides/README.md](guides/README.md).
+The complete documentation index, reading order and guide contribution instructions are in [guides/README.md](guides/README.md). Every guide is linked from the website under **Learn by building**.
 
 ## How the explorer works
 

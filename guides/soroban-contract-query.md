@@ -8,6 +8,8 @@ This guide uses the `hello` method from the [Voltmind Soroban starter](soroban-s
 
 ## Prerequisites
 
+**Environment:** Node.js 22.12.0 or newer and `@stellar/stellar-sdk` 17.5.0. See the [developer example environment](example-environment.md).
+
 - Node.js 22.12.0 or newer.
 - A deployed Voltmind hello-world contract on Stellar testnet.
 - Its contract ID, which starts with `C`.

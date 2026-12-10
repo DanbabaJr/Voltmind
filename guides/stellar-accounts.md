@@ -43,3 +43,14 @@ An account can have more than one signer and can require a certain total signing
 - [Accounts, base reserves, and subentries](https://developers.stellar.org/docs/learn/fundamentals/stellar-data-structures/accounts)
 - [Official Stellar docs](https://developers.stellar.org)
 - [Stellar Laboratory](https://lab.stellar.org)
+
+## Quick check
+
+**Which key can you safely share to receive a payment?**
+
+<details>
+<summary>Reveal answer</summary>
+
+Your public key, which starts with G. Never share your secret key, which starts with S.
+
+</details>

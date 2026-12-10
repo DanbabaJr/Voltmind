@@ -9,7 +9,10 @@ Voltmind is being built as a practical entry point to Stellar: learn the concept
 - [x] Read-only transaction lookup with operation details.
 - [x] Links to the official Stellar documentation and Stellar Expert.
 - [x] Secret-key-free explorer design.
-- [x] Markdown quality checks and GitHub Pages deployment workflow.
+- [x] Markdown quality checks and GitHub Pages deployment workflow configuration.
+- [x] Interactive transaction lifecycle visualizer.
+- [x] Plain-English Stellar glossary.
+- [x] Four-question interactive knowledge check with explanations.
 
 ## Next priorities
 
@@ -24,13 +27,19 @@ Voltmind is being built as a practical entry point to Stellar: learn the concept
 
 - [ ] Add small knowledge checks to each guide.
 - [x] Add an interactive transaction lifecycle visualizer that explains envelope, signatures, submission, validation and ledger inclusion.
-- [ ] Add a glossary with plain-English definitions and links to official references.
+- [x] Add a glossary with plain-English definitions and links to official references.
+- [x] Add an interactive knowledge check to the website.
 
 ### 3. Developer cookbook
 
 - [ ] Add tested, copyable examples for account creation, payments, trustlines and asset issuance.
 - [ ] Add a Soroban starter path with safe testnet examples.
 - [ ] Record SDK versions, prerequisites and expected output for every runnable example.
+
+### 4. Public deployment
+
+- [ ] Enable the repository's GitHub Pages site with GitHub Actions as its source. The connected GitHub integration cannot create the Pages site because its token lacks the required repository Pages administration permission.
+- [ ] Verify the public site URL and deployment after Pages is enabled.
 
 ## Project principles
 

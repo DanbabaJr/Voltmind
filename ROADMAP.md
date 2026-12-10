@@ -13,6 +13,7 @@ Voltmind is being built as a practical entry point to Stellar: learn the concept
 - [x] Interactive transaction lifecycle visualizer.
 - [x] Plain-English Stellar glossary.
 - [x] Four-question interactive knowledge check with explanations.
+- [x] Local payment code builder that generates unsigned testnet XLM transaction code without handling secret keys.
 
 ## Next priorities
 

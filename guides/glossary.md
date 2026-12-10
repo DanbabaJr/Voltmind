@@ -54,3 +54,14 @@ A quick reference for the words you will meet while learning Stellar. Definition
 - [Stellar protocol overview](https://developers.stellar.org/docs/learn/fundamentals/stellar-data-structures)
 
 > Network parameters and protocol behavior can evolve. For implementation decisions, use the current official documentation rather than treating this glossary as a specification.
+
+## Quick check
+
+**What is the difference between an operation and a transaction?**
+
+<details>
+<summary>Reveal answer</summary>
+
+An operation is one action; a transaction is the envelope that groups one or more operations and is signed and submitted as a unit.
+
+</details>

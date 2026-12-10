@@ -21,6 +21,8 @@ jobs:
           globs: "**/*.md"
       - name: Check site JavaScript syntax
         run: node --check assets/app.js
+      - name: Run explorer utility tests
+        run: node --test scripts/explorer-utils.test.mjs
       - name: Verify documentation coverage and local links
         run: node scripts/check-docs.mjs
       - name: Check JavaScript examples across all guides

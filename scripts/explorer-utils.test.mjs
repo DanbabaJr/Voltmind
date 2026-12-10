@@ -39,3 +39,18 @@ test("supports HTTP-date Retry-After values without unbounded waits", () => {
   assert.equal(retryDelayMs("Thu, 10 Dec 2026 12:01:00 GMT", now), 3000);
   assert.equal(retryDelayMs("Thu, 10 Dec 2026 11:59:00 GMT", now), 0);
 });
+
+test("extracts payment sender, recipient, and native amount", async () => {
+  const { operationDetails } = await import("../assets/explorer-utils.mjs");
+  const details = operationDetails({ type: "payment", from: "GFROM", to: "GTO", amount: "12.5000000", asset_type: "native" });
+  assert.deepEqual(details.map((item) => item.label), ["From", "To", "Amount"]);
+  assert.equal(details[2].value, "12.5000000 XLM");
+});
+test("extracts trustline and nested asset-path details", async () => {
+  const { operationDetails } = await import("../assets/explorer-utils.mjs");
+  const details = operationDetails({ type: "change_trust", asset_code: "USD", asset_issuer: "GISSUER", limit: "1000", path: ["XLM", "USD"] });
+  assert.equal(details.find((item) => item.label === "Asset code").value, "USD");
+  assert.equal(details.find((item) => item.label === "Asset issuer").value, "GISSUER");
+  assert.equal(details.find((item) => item.label === "Asset path").value, '["XLM","USD"]');
+  assert.deepEqual(operationDetails({ type: "manage_data" }), [{ label: "Operation type", value: "manage data" }]);
+});

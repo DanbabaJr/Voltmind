@@ -83,3 +83,14 @@ The secret key is read from the terminal and passed to the script through an env
 - [Payments](https://developers.stellar.org/docs/learn/fundamentals/transactions/operations-and-transactions)
 - [Official Stellar docs](https://developers.stellar.org)
 - [Stellar Laboratory](https://lab.stellar.org)
+
+## Quick check
+
+**Why must the transaction be signed before submission?**
+
+<details>
+<summary>Reveal answer</summary>
+
+The signature authorizes the transaction and proves control of the required signing key. Submission alone does not authorize it.
+
+</details>

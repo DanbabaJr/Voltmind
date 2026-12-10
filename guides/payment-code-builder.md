@@ -30,6 +30,8 @@ The builder validates public-key shape, amount format and memo byte length in yo
 
 ## Run the generated code locally
 
+**Environment:** Node.js 22.12.0 or newer and `@stellar/stellar-sdk` 17.5.0. The package version and minimum Node.js version are aligned with the [developer example environment](example-environment.md).
+
 Create a new folder and initialize a Node.js project:
 
 ```bash

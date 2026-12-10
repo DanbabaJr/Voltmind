@@ -3,7 +3,7 @@
 
   const HORIZON = "https://horizon-testnet.stellar.org";
   const SAMPLE_ACCOUNT = "GBRTWTVW65NO4AER7W6G5CTVWGZCLQJIKJTAX523Q5GPU6TNJONXOR23";
-  const state = { mode: "account", busy: false };
+  const state = { mode: "account", busy: false, requestId: 0, controller: null, accountKey: null, transactionCursor: null, transactionCount: 0, loadingMore: false };
   const form = document.querySelector("#lookup-form");
   const input = document.querySelector("#lookup-input");
   const label = document.querySelector("#lookup-label");
@@ -39,29 +39,101 @@
     submit.innerHTML = busy ? "Loading…" : 'Inspect <span>↗</span>';
     submit.style.opacity = busy ? ".65" : "1";
   };
+  const wait = (milliseconds, signal) => new Promise((resolve, reject) => {
+    const timer = setTimeout(resolve, milliseconds);
+    if (signal) signal.addEventListener("abort", () => {
+      clearTimeout(timer);
+      reject(new DOMException("Request cancelled", "AbortError"));
+    }, { once: true });
+  });
+
   const getJson = async (path) => {
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 12000);
-    try {
-      const response = await fetch(HORIZON + path, {
-        headers: { Accept: "application/json" },
-        signal: controller.signal
-      });
-      const data = await response.json().catch(() => ({}));
-      if (!response.ok) {
-        const error = new Error(data.detail || data.title || (response.status === 404 ? "No matching record was found on Stellar testnet." : "The Horizon service returned an error."));
-        error.status = response.status;
+    const signal = state.controller?.signal;
+    let attempt = 0;
+    while (attempt < 2) {
+      const timeout = setTimeout(() => state.controller?.abort(), 15000);
+      try {
+        const response = await fetch(HORIZON + path, {
+          headers: { Accept: "application/json" },
+          signal
+        });
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok) {
+          const error = new Error(data.detail || data.title || "The Horizon service returned an error.");
+          error.status = response.status;
+          error.retryAfter = response.headers.get("Retry-After");
+          if ([429, 502, 503, 504].includes(response.status) && attempt === 0) {
+            const retrySeconds = Number(error.retryAfter);
+            const delay = Number.isFinite(retrySeconds) && retrySeconds > 0
+              ? Math.min(retrySeconds * 1000, 3000)
+              : 800;
+            attempt += 1;
+            await wait(delay, signal);
+            continue;
+          }
+          if (response.status === 404) error.message = "No matching record was found on Stellar testnet. Check the identifier and network.";
+          else if (response.status === 400) error.message = "Horizon could not understand this request. Check the identifier and try again.";
+          else if (response.status === 429) error.message = "Stellar Horizon is rate-limiting requests. Wait a moment before trying again.";
+          else if (response.status >= 500) error.message = "Stellar Horizon is temporarily unavailable. Please try again shortly.";
+          throw error;
+        }
+        return data;
+      } catch (error) {
+        if (error.name === "AbortError") {
+          if (signal?.aborted) throw error;
+          throw new Error("The request timed out after 15 seconds. Please try again.");
+        }
+        if (error instanceof TypeError) throw new Error("Could not reach Stellar Horizon. Check your internet connection and try again.");
         throw error;
+      } finally {
+        clearTimeout(timeout);
       }
-      return data;
+    }
+    throw new Error("Stellar Horizon is temporarily unavailable. Please try again shortly.");
+  };
+
+  const transactionRow = (tx) => '<tr><td><a class="result-link" href="https://stellar.expert/explorer/testnet/tx/' + encodeURIComponent(tx.hash) + '" target="_blank" rel="noreferrer">' + escapeHtml(shortKey(tx.hash)) + '</a></td><td>' + escapeHtml(date(tx.created_at)) + '</td><td>' + escapeHtml(tx.operation_count ?? "—") + ' ops</td></tr>';
+
+  const loadMoreTransactions = async (button) => {
+    if (state.loadingMore || !state.accountKey || !state.transactionCursor) return;
+    state.loadingMore = true;
+    button.disabled = true;
+    button.textContent = "Loading…";
+    const accountKey = state.accountKey;
+    const cursor = state.transactionCursor;
+    try {
+      const page = await getJson("/accounts/" + encodeURIComponent(accountKey) + "/transactions?order=desc&limit=6&cursor=" + encodeURIComponent(cursor));
+      if (accountKey !== state.accountKey) return;
+      const records = page._embedded?.records || [];
+      const body = document.querySelector("#transaction-rows");
+      if (records.length && body) {
+        body.insertAdjacentHTML("beforeend", records.map((tx) => transactionRow(tx)).join(""));
+        state.transactionCount += records.length;
+        state.transactionCursor = records[records.length - 1].paging_token || null;
+        document.querySelector("#history-status").textContent = "Showing " + state.transactionCount + " transactions";
+      } else {
+        state.transactionCursor = null;
+      }
+      if (!state.transactionCursor || records.length < 6) {
+        button.hidden = true;
+        document.querySelector("#history-status").textContent = "All available recent transactions loaded";
+      } else {
+        button.disabled = false;
+        button.textContent = "Load more transactions";
+      }
     } catch (error) {
-      if (error.name === "AbortError") throw new Error("The request took too long. Please try again.");
-      if (error instanceof TypeError) throw new Error("Could not reach Stellar Horizon. Check your connection and try again.");
-      throw error;
+      button.disabled = false;
+      button.textContent = "Retry loading transactions";
+      setMessage(error.message || "Could not load more transactions.", "error");
     } finally {
-      clearTimeout(timeout);
+      state.loadingMore = false;
     }
   };
+
+  results.addEventListener("click", (event) => {
+    const button = event.target.closest("#load-more-transactions");
+    if (button) loadMoreTransactions(button);
+  });
 
   const renderAccount = async (publicKey) => {
     const account = await getJson("/accounts/" + encodeURIComponent(publicKey));
@@ -79,7 +151,10 @@
       const asset = balance.asset_type === "native" ? "XLM" : (balance.asset_code || "Asset") + " · " + shortKey(balance.asset_issuer);
       return '<tr><td><span class="asset-name">' + escapeHtml(asset) + '</span></td><td>' + escapeHtml(number(balance.balance)) + '</td></tr>';
     }).join("");
-    const txRows = txs.map((tx) => '<tr><td><a class="result-link" href="https://stellar.expert/explorer/testnet/tx/' + encodeURIComponent(tx.hash) + '" target="_blank" rel="noreferrer">' + escapeHtml(shortKey(tx.hash)) + '</a></td><td>' + escapeHtml(date(tx.created_at)) + '</td><td>' + escapeHtml(tx.operation_count ?? "—") + ' ops</td></tr>').join("");
+    state.accountKey = publicKey;
+    state.transactionCursor = txs.length ? txs[txs.length - 1].paging_token : null;
+    state.transactionCount = txs.length;
+    const txRows = txs.map((tx) => transactionRow(tx)).join("");
     const opRows = operations.map((op) => '<tr><td>' + escapeHtml((op.type || "operation").replaceAll("_", " ")) + '</td><td>' + escapeHtml(op.transaction_successful ? "Successful" : "Unsuccessful") + '</td><td>' + escapeHtml(date(op.created_at)) + '</td></tr>').join("");
     results.innerHTML = '<div class="result-heading"><h3>Account overview</h3><span class="result-tag">TESTNET ACCOUNT</span></div>' +
       '<p class="result-address">' + escapeHtml(publicKey) + '</p>' +
@@ -93,7 +168,7 @@
       '<div class="result-subtitle">ACCOUNT BALANCES</div>' +
       (balanceRows ? '<table class="data-table"><thead><tr><th>Asset</th><th>Balance</th></tr></thead><tbody>' + balanceRows + '</tbody></table>' : '<p class="result-address">No balances returned.</p>') +
       '<div class="result-subtitle">RECENT TRANSACTIONS</div>' +
-      (txRows ? '<table class="data-table"><thead><tr><th>Transaction</th><th>Created</th><th>Operations</th></tr></thead><tbody>' + txRows + '</tbody></table>' : '<p class="result-address">No transactions found for this account.</p>') +
+      (txRows ? '<table class="data-table"><thead><tr><th>Transaction</th><th>Created</th><th>Operations</th></tr></thead><tbody id="transaction-rows">' + txRows + '</tbody></table><div class="history-controls"><span id="history-status">Showing ' + txs.length + ' transactions</span>' + (state.transactionCursor ? '<button type="button" id="load-more-transactions" class="history-more">Load more transactions</button>' : '') + '</div>' : '<p class="result-address">No transactions found for this account.</p>') +
       '<div class="result-subtitle">RECENT OPERATIONS</div>' +
       (opRows ? '<table class="data-table"><thead><tr><th>Operation</th><th>Status</th><th>Created</th></tr></thead><tbody>' + opRows + '</tbody></table>' : '<p class="result-address">No operations found.</p>') +
       '<p class="result-address">*Estimate uses a 0.5 XLM base reserve and (2 + subentries) base reserves. Network parameters can change; verify current values before relying on it.</p>' +
@@ -132,6 +207,14 @@
   };
 
   const switchMode = (mode) => {
+    state.requestId += 1;
+    if (state.controller) state.controller.abort();
+    state.controller = null;
+    state.busy = false;
+    setBusy(false);
+    state.accountKey = null;
+    state.transactionCursor = null;
+    state.transactionCount = 0;
     state.mode = mode;
     document.querySelectorAll(".search-tab").forEach((tab) => {
       const active = tab.dataset.mode === mode;
@@ -168,16 +251,27 @@
       return;
     }
     results.hidden = true;
+    const requestId = ++state.requestId;
+    if (state.controller) state.controller.abort();
+    state.controller = new AbortController();
+    state.accountKey = null;
+    state.transactionCursor = null;
+    state.transactionCount = 0;
     setBusy(true);
     setMessage("Connecting to Stellar testnet Horizon…");
     try {
       if (state.mode === "account") await renderAccount(value);
       else await renderTransaction(value);
     } catch (error) {
-      results.hidden = true;
-      setMessage(error.message || "Something went wrong. Please try again.", "error");
+      if (requestId === state.requestId && error.name !== "AbortError") {
+        results.hidden = true;
+        setMessage(error.message || "Something went wrong. Please try again.", "error");
+      }
     } finally {
-      setBusy(false);
+      if (requestId === state.requestId) {
+        setBusy(false);
+        state.controller = null;
+      }
     }
   });
 

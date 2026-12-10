@@ -99,7 +99,8 @@
   const loadMoreTransactions = async (button) => {
     if (state.loadingMore || !state.accountKey || !state.transactionCursor) return;
     state.loadingMore = true;
-    state.controller = new AbortController();
+    const paginationController = new AbortController();
+    state.controller = paginationController;
     button.disabled = true;
     button.textContent = "Loading…";
     const accountKey = state.accountKey;
@@ -132,7 +133,7 @@
       }
     } finally {
       state.loadingMore = false;
-      state.controller = null;
+      if (state.controller === paginationController) state.controller = null;
     }
   };
 
@@ -259,7 +260,8 @@
     results.hidden = true;
     const requestId = ++state.requestId;
     if (state.controller) state.controller.abort();
-    state.controller = new AbortController();
+    const requestController = new AbortController();
+    state.controller = requestController;
     state.accountKey = null;
     state.transactionCursor = null;
     state.transactionCount = 0;
@@ -276,7 +278,7 @@
     } finally {
       if (requestId === state.requestId) {
         setBusy(false);
-        state.controller = null;
+        if (state.controller === requestController) state.controller = null;
       }
     }
   });

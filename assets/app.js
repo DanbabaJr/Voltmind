@@ -48,10 +48,11 @@
   });
 
   const getJson = async (path) => {
-    const signal = state.controller?.signal;
+    const controller = state.controller || new AbortController();
+    const signal = controller.signal;
     let attempt = 0;
     while (attempt < 2) {
-      const timeout = setTimeout(() => state.controller?.abort(), 15000);
+      const timeout = setTimeout(() => controller.abort(), 15000);
       try {
         const response = await fetch(HORIZON + path, {
           headers: { Accept: "application/json" },
@@ -97,6 +98,7 @@
   const loadMoreTransactions = async (button) => {
     if (state.loadingMore || !state.accountKey || !state.transactionCursor) return;
     state.loadingMore = true;
+    state.controller = new AbortController();
     button.disabled = true;
     button.textContent = "Loading…";
     const accountKey = state.accountKey;
@@ -122,11 +124,14 @@
         button.textContent = "Load more transactions";
       }
     } catch (error) {
-      button.disabled = false;
-      button.textContent = "Retry loading transactions";
-      setMessage(error.message || "Could not load more transactions.", "error");
+      if (accountKey === state.accountKey && error.name !== "AbortError") {
+        button.disabled = false;
+        button.textContent = "Retry loading transactions";
+        setMessage(error.message || "Could not load more transactions.", "error");
+      }
     } finally {
       state.loadingMore = false;
+      state.controller = null;
     }
   };
 

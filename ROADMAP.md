@@ -6,7 +6,7 @@ Voltmind is being built as a practical entry point to Stellar: learn the concept
 
 - [x] Responsive landing page and learning path.
 - [x] Read-only Stellar testnet account lookup.
-- [x] Read-only transaction lookup with operation details.
+- [x] Read-only transaction lookup with expanded operation fields (participants, assets, amounts, trustline limits, offers, signer settings and sequence changes where returned by Horizon).
 - [x] Links to the official Stellar documentation and Stellar Expert.
 - [x] Secret-key-free explorer design.
 - [x] Markdown quality checks and GitHub Pages deployment workflow configuration.
@@ -30,7 +30,7 @@ Voltmind is being built as a practical entry point to Stellar: learn the concept
 
 ### 2. Interactive learning
 
-- [ ] Add small knowledge checks to each guide.
+- [x] Add a quick knowledge check with a revealable answer to each of the twelve guides.
 - [x] Add automated documentation coverage and local-link validation to CI. External reference URLs remain manually reviewed.
 - [x] Add an interactive transaction lifecycle visualizer that explains envelope, signatures, submission, validation and ledger inclusion.
 - [x] Add a glossary with plain-English definitions and links to official references.

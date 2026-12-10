@@ -1,6 +1,6 @@
 # Voltmind documentation
 
-This is the complete documentation index. The guides are linked from the Voltmind website under **Learn by building**, and each guide can also be read directly from this repository.
+This is the complete documentation index. The guides are linked from the Voltmind website under **Learn by building**, and each guide can also be read directly from this repository. Every guide now includes a quick knowledge check with a revealable answer.
 
 ## Start here: learn the fundamentals
 

@@ -20,6 +20,7 @@
     <nav aria-label="Main navigation">
       <a href="#explorer">Explorer</a>
       <a href="#learn">Learning path</a>
+      <a href="#playground">Playground</a>
       <a href="https://github.com/DanbabaJr/Voltmind" target="_blank" rel="noreferrer">GitHub ↗</a>
     </nav>
     <span class="network-pill"><span class="pulse"></span> Stellar testnet</span>
@@ -113,7 +114,7 @@
             <div><label for="payment-memo">Memo (optional)</label><input id="payment-memo" type="text" maxlength="28" placeholder="Invoice 104"></div>
           </div>
           <button type="button" class="button button-primary" id="generate-payment-code">Generate payment code <span>↗</span></button>
-          <p class="playground-note">Use public keys only. Never enter a secret key or recovery phrase.</p>
+          <p class="playground-note">Use public keys only. The destination account must already exist. Never enter a secret key or recovery phrase.</p>
           <div id="playground-message" class="explorer-message" role="status" aria-live="polite">This tool generates code locally; it does not sign or submit transactions.</div>
         </div>
         <div class="playground-output" id="payment-code-output" hidden>

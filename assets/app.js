@@ -1,4 +1,4 @@
-import { horizonErrorMessage, isRetryableHorizonStatus, isStellarPublicKey, isTransactionHash, retryDelayMs } from "./explorer-utils.mjs";
+import { horizonErrorMessage, isRetryableHorizonStatus, isStellarPublicKey, isTransactionHash, operationDetails, retryDelayMs } from "./explorer-utils.mjs";
 
 (() => {
   "use strict";
@@ -181,11 +181,10 @@ import { horizonErrorMessage, isRetryableHorizonStatus, isStellarPublicKey, isTr
     const tx = await getJson("/transactions/" + encodeURIComponent(hash));
     const operationsResult = await getJson("/transactions/" + encodeURIComponent(hash) + "/operations?limit=100");
     const operations = operationsResult._embedded?.records || [];
-    const operationRows = operations.map((op) => {
-      const detail = op.type === "payment" ? (number(op.amount) + " " + (op.asset_type === "native" ? "XLM" : (op.asset_code || "asset"))) :
-        op.type === "create_account" ? ("Starting balance: " + number(op.starting_balance) + " XLM") :
-        op.type === "change_trust" ? ("Asset: " + (op.asset_code || "unknown")) : "View operation details";
-      return '<tr><td>' + escapeHtml((op.type || "operation").replaceAll("_", " ")) + '</td><td>' + escapeHtml(detail) + '</td></tr>';
+    const operationRows = operations.map((op, index) => {
+      const details = operationDetails(op);
+      const detailMarkup = details.map((item) => '<div class="operation-detail"><span>' + escapeHtml(item.label) + '</span><strong>' + escapeHtml(item.value) + '</strong></div>').join("");
+      return '<tr><td>' + (index + 1) + '. ' + escapeHtml((op.type || "operation").replaceAll("_", " ")) + '</td><td>' + (detailMarkup || "No additional fields returned") + '</td></tr>';
     }).join("");
     const successful = tx.successful ? "Successful" : "Unsuccessful";
     results.innerHTML = '<div class="result-heading"><h3>Transaction details</h3><span class="result-tag">TESTNET TRANSACTION</span></div>' +

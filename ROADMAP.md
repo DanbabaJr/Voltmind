@@ -19,8 +19,8 @@ Voltmind is being built as a practical entry point to Stellar: learn the concept
 ### 1. Verify and harden the explorer
 
 - [ ] Run browser-based checks against live testnet accounts and transactions.
-- [ ] Add clearer handling for Horizon rate limits and temporary outages.
-- [ ] Add pagination for accounts with long transaction histories.
+- [x] Add clearer handling for Horizon rate limits and temporary outages, including a bounded retry and request timeout.
+- [x] Add pagination for account transaction history.
 - [ ] Verify minimum-balance estimates against current network reserve parameters.
 
 ### 2. Interactive learning

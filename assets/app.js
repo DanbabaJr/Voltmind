@@ -1,4 +1,4 @@
-import { horizonErrorMessage, isRetryableHorizonStatus, isStellarPublicKey, isTransactionHash, operationDetails, retryDelayMs } from "./explorer-utils.mjs";
+import { horizonErrorMessage, isRetryableHorizonStatus, isStellarPublicKey, isTransactionHash, estimateMinimumBalance, operationDetails, retryDelayMs } from "./explorer-utils.mjs";
 
 (() => {
   "use strict";
@@ -136,8 +136,9 @@ import { horizonErrorMessage, isRetryableHorizonStatus, isStellarPublicKey, isTr
   });
 
   const renderAccount = async (publicKey) => {
-    const account = await getJson("/accounts/" + encodeURIComponent(publicKey));
-    const [transactionsResult, operationsResult] = await Promise.all([
+    const [account, network, transactionsResult, operationsResult] = await Promise.all([
+      getJson("/accounts/" + encodeURIComponent(publicKey)),
+      getJson("/"),
       getJson("/accounts/" + encodeURIComponent(publicKey) + "/transactions?order=desc&limit=6"),
       getJson("/accounts/" + encodeURIComponent(publicKey) + "/operations?order=desc&limit=6")
     ]);
@@ -146,7 +147,8 @@ import { horizonErrorMessage, isRetryableHorizonStatus, isStellarPublicKey, isTr
     const operations = operationsResult._embedded?.records || [];
     const native = balances.find((balance) => balance.asset_type === "native");
     const trustlines = balances.filter((balance) => balance.asset_type !== "native");
-    const reserve = (2 + Number(account.subentry_count || 0)) * 0.5;
+    const reserveEstimate = estimateMinimumBalance(account, network.base_reserve_in_stroops);
+    const reserve = reserveEstimate?.minimumBalanceXlm;
     const balanceRows = balances.map((balance) => {
       const asset = balance.asset_type === "native" ? "XLM" : (balance.asset_code || "Asset") + " · " + shortKey(balance.asset_issuer);
       return '<tr><td><span class="asset-name">' + escapeHtml(asset) + '</span></td><td>' + escapeHtml(number(balance.balance)) + '</td></tr>';
@@ -163,7 +165,7 @@ import { horizonErrorMessage, isRetryableHorizonStatus, isStellarPublicKey, isTr
       '<div class="metric"><span>Sequence number</span><strong>' + escapeHtml(account.sequence || "—") + '</strong></div>' +
       '<div class="metric"><span>Subentries</span><strong>' + escapeHtml(account.subentry_count ?? "0") + '</strong></div>' +
       '<div class="metric"><span>Trustlines / assets</span><strong>' + trustlines.length + '</strong></div>' +
-      '<div class="metric"><span>Minimum balance estimate*</span><strong>' + number(reserve, 2) + ' XLM</strong></div>' +
+      '<div class="metric"><span>Minimum balance estimate*</span><strong>' + (reserveEstimate ? number(reserve, 7) + ' XLM' : 'Unavailable') + '</strong></div>' +
       '<div class="metric"><span>Signers</span><strong>' + (account.signers || []).length + '</strong></div></div>' +
       '<div class="result-subtitle">ACCOUNT BALANCES</div>' +
       (balanceRows ? '<table class="data-table"><thead><tr><th>Asset</th><th>Balance</th></tr></thead><tbody>' + balanceRows + '</tbody></table>' : '<p class="result-address">No balances returned.</p>') +
@@ -171,7 +173,7 @@ import { horizonErrorMessage, isRetryableHorizonStatus, isStellarPublicKey, isTr
       (txRows ? '<table class="data-table"><thead><tr><th>Transaction</th><th>Created</th><th>Operations</th></tr></thead><tbody id="transaction-rows">' + txRows + '</tbody></table><div class="history-controls"><span id="history-status">Showing ' + txs.length + ' transactions</span>' + (state.transactionCursor ? '<button type="button" id="load-more-transactions" class="history-more">Load more transactions</button>' : '') + '</div>' : '<p class="result-address">No transactions found for this account.</p>') +
       '<div class="result-subtitle">RECENT OPERATIONS</div>' +
       (opRows ? '<table class="data-table"><thead><tr><th>Operation</th><th>Status</th><th>Created</th></tr></thead><tbody>' + opRows + '</tbody></table>' : '<p class="result-address">No operations found.</p>') +
-      '<p class="result-address">*Estimate uses a 0.5 XLM base reserve and (2 + subentries) base reserves. Network parameters can change; verify current values before relying on it.</p>' +
+      '<p class="result-address">*Estimate uses the live testnet base reserve and reserve units (2 + subentries + sponsoring − sponsored). Sponsorship and protocol rules can affect the result; treat it as an estimate, not a spendable-balance guarantee.</p>' +
       '<a class="result-link" href="https://stellar.expert/explorer/testnet/account/' + encodeURIComponent(publicKey) + '" target="_blank" rel="noreferrer">Open in Stellar Expert ↗</a>';
     results.hidden = false;
     setMessage("Account data loaded from Stellar testnet Horizon.", "success");

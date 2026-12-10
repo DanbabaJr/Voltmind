@@ -1,17 +1,17 @@
-# voltmind
+# Voltmind
 
-Beginner-friendly guides for building on Stellar. Plain English, testnet only.
+**Understand Stellar. Explore the network. Build with confidence.**
 
-## About
+Voltmind is an open-source, beginner-friendly learning hub for the Stellar ecosystem. It combines plain-English guides with a read-only explorer for live Stellar testnet account and transaction data.
 
-voltmind collects short, practical guides for developers new to Stellar. Each guide is written for someone who has never used the network, runs on the test network, and links back to the official docs.
+## Explore Voltmind
 
-## What's in the repo
+The project includes a responsive landing page and an interactive testnet explorer. Open `index.html` locally, or visit the GitHub Pages deployment once it is enabled for this repository.
 
-- `guides/`: step-by-step guides, from "what is Stellar" to sending a testnet payment
-- `CONTRIBUTING.md`: how to propose and write a guide
-- `CODE_OF_CONDUCT.md`: how we treat each other here
-- `.github/`: the guide request and pull request templates
+- **Account explorer:** inspect public account balances, sequence number, subentries, signers, trustlines, recent transactions and operations.
+- **Transaction explorer:** inspect transaction status, ledger, fee, source account, memo and included operations.
+- **Learning path:** follow the guides from Stellar fundamentals through accounts, payments and trustlines.
+- **Safe by default:** the explorer is read-only, uses the public testnet Horizon API, and never requests secret keys or signs transactions.
 
 ## Guides
 
@@ -21,6 +21,28 @@ voltmind collects short, practical guides for developers new to Stellar. Each gu
 - [Trustlines Explained](guides/trustlines.md): what a trustline is, what it costs, and how to create or remove one.
 
 The suggested reading order is in [guides/README.md](guides/README.md).
+
+## How the explorer works
+
+The explorer queries the public Stellar testnet Horizon API directly from the browser. Account lookups use the account, transaction and operation endpoints; transaction lookups retrieve a transaction and its operations. No backend or API key is required.
+
+The explorer does not submit transactions, connect wallets, or collect secret keys. Testnet data is public and may be delayed by Horizon availability. Reserve figures are estimates; always verify current network parameters before relying on them.
+
+## Run locally
+
+No build step or package installation is required. Clone the repository and serve the root directory with any static web server. For example:
+
+```bash
+python3 -m http.server 8000
+```
+
+Then open `http://localhost:8000`.
+
+Opening the page directly as a `file://` URL may work, but using a local web server is recommended.
+
+## Deployment
+
+A GitHub Actions workflow in `.github/workflows/pages.yml` deploys the static site to GitHub Pages on pushes to `main`. Enable GitHub Pages for the repository with **GitHub Actions** as the build and deployment source if it is not already enabled.
 
 ## Contributing
 

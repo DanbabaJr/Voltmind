@@ -81,6 +81,12 @@ console.log("Operations:", transaction.operations.length);
 
 Only decode XDR from a source you trust enough to inspect. Decoding does not verify that a transaction is valid, authorized, current, or safe to sign.
 
+## Inspect XDR inside Voltmind
+
+Open the [Transaction XDR Inspector](../index.html#xdr-inspector), paste a Base64 transaction envelope and select **Inspect XDR**. The browser loads the Stellar JavaScript SDK on demand and decodes the envelope using the testnet network passphrase. It displays the fee, memo and operation summaries, including the inner transaction when the envelope is a fee-bump transaction.
+
+The XDR text is parsed in your browser; it is not submitted to Horizon or a wallet. Loading the SDK requires an internet connection to the package CDN. The inspector does not verify signatures, sequence freshness, fee sufficiency or ledger inclusion. It also cannot prove that an envelope originated on testnet merely because it was decoded with the testnet passphrase.
+
 ## Inspect with Stellar Laboratory
 
 You can also inspect transaction envelopes using [Stellar Laboratory](https://lab.stellar.org). Select the transaction/XDR tools and paste the Base64 envelope into the appropriate decoder. Confirm that the selected network matches the transaction's intended network.

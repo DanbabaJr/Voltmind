@@ -45,8 +45,10 @@ Voltmind is being built as a practical entry point to Stellar: learn the concept
 
 ### 4. Public deployment
 
-- [ ] Enable the repository's GitHub Pages site with GitHub Actions as its source. The connected GitHub integration cannot create the Pages site because its token lacks the required repository Pages administration permission.
-- [ ] Verify the public site URL and deployment after Pages is enabled.
+- [x] Add a Vercel static-site configuration with root output, clean URLs and basic security/cache headers.
+- [x] Keep the GitHub Pages workflow ready as a second deployment route.
+- [ ] Connect the repository to a Vercel project or grant the GitHub integration permission to create the Pages site. GitHub currently rejects Pages creation with `Resource not accessible by integration`.
+- [ ] Verify a successful production deployment and public URL. The site is not yet confirmed live.
 
 ## Project principles
 

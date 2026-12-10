@@ -23,7 +23,7 @@ Voltmind is being built as a practical entry point to Stellar: learn the concept
 ### 2. Interactive learning
 
 - [ ] Add small knowledge checks to each guide.
-- [ ] Add a transaction lifecycle visualizer that explains envelope, signatures, fee, submission and ledger inclusion.
+- [x] Add an interactive transaction lifecycle visualizer that explains envelope, signatures, submission, validation and ledger inclusion.
 - [ ] Add a glossary with plain-English definitions and links to official references.
 
 ### 3. Developer cookbook

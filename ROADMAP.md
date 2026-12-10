@@ -14,6 +14,7 @@ Voltmind is being built as a practical entry point to Stellar: learn the concept
 - [x] Plain-English Stellar glossary.
 - [x] Four-question interactive knowledge check with explanations.
 - [x] Local payment code builder that generates unsigned testnet XLM transaction code without handling secret keys.
+- [x] Browser-based XDR inspector for decoding transaction envelopes and reviewing operation summaries without signing or submitting.
 - [x] Publish the complete nine-guide documentation library and link every guide from the website.
 
 ## Next priorities

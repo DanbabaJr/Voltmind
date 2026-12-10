@@ -6,12 +6,13 @@ Voltmind is an open-source, beginner-friendly learning hub for the Stellar ecosy
 
 ## Explore Voltmind
 
-The project includes a responsive landing page, an interactive testnet explorer and a public [development roadmap](ROADMAP.md). Open `index.html` locally, or visit the GitHub Pages deployment once it is enabled for this repository.
+The project includes a responsive landing page, an interactive testnet explorer, a transaction lifecycle visualizer, a short knowledge check and a public [development roadmap](ROADMAP.md). Open `index.html` locally, or visit the GitHub Pages deployment after Pages is enabled for this repository.
 
 - **Account explorer:** inspect public account balances, sequence number, subentries, signers, trustlines, recent transactions and operations.
 - **Transaction explorer:** inspect transaction status, ledger, fee, source account, memo and included operations.
 - **Transaction visualizer:** step through the lifecycle from building and signing an envelope to network validation and ledger confirmation.
-- **Learning path:** follow the guides from Stellar fundamentals through accounts, payments and trustlines.
+- **Knowledge check:** answer four beginner questions and get immediate explanations.
+- **Learning path:** follow the guides from Stellar fundamentals through accounts, payments, trustlines and a quick-reference glossary.
 - **Safe by default:** the explorer is read-only, uses the public testnet Horizon API, and never requests secret keys or signs transactions.
 
 ## Guides
@@ -20,6 +21,7 @@ The project includes a responsive landing page, an interactive testnet explorer 
 - [Stellar Accounts Explained](guides/stellar-accounts.md): keys, how an account is created and funded, the minimum balance, sequence numbers, and signers.
 - [Sending Your First Payment (Testnet)](guides/sending-a-payment.md): send 10 XLM between two testnet accounts with the JavaScript SDK.
 - [Trustlines Explained](guides/trustlines.md): what a trustline is, what it costs, and how to create or remove one.
+- [Stellar Glossary](guides/glossary.md): plain-English definitions for common Stellar terms.
 
 The suggested reading order is in [guides/README.md](guides/README.md).
 
@@ -43,7 +45,7 @@ Opening the page directly as a `file://` URL may work, but using a local web ser
 
 ## Deployment
 
-A GitHub Actions workflow in `.github/workflows/pages.yml` deploys the static site to GitHub Pages on pushes to `main`. Enable GitHub Pages for the repository with **GitHub Actions** as the build and deployment source if it is not already enabled.
+A GitHub Actions workflow in `.github/workflows/pages.yml` is configured to deploy the static site to GitHub Pages on pushes to `main`. The repository's Pages site must first be enabled with **GitHub Actions** as the build and deployment source. The workflow currently cannot enable it automatically because the connected GitHub integration does not have permission to create the Pages site.
 
 ## Contributing
 

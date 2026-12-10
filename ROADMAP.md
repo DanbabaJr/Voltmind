@@ -41,7 +41,7 @@ Voltmind is being built as a practical entry point to Stellar: learn the concept
 - [x] Add copyable testnet examples for account creation, payments, trustlines and asset issuance.
 - [x] Add a Soroban starter path with safe testnet setup, build and deployment examples.
 - [x] Add a read-only Soroban RPC guide for contract method discovery and simulation.
-- [ ] Record SDK versions, prerequisites and expected output for every runnable example.
+- [x] Record SDK versions, prerequisites, network endpoints and expected outcomes for every runnable example in the shared developer environment guide and link it from the learning library.
 
 ### 4. Public deployment
 

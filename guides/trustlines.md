@@ -20,6 +20,8 @@ Each trustline increases the account's minimum balance by one base reserve (0.5 
 
 ## Creating a trustline
 
+**Environment:** Node.js 22.12.0 or newer and `@stellar/stellar-sdk` 17.5.0. The snippet below is an operation fragment, not a complete runnable script; a full transaction must load the account, set the network and fee, build, sign and submit. See the [asset issuance guide](asset-issuance.md) for a complete trustline transaction and the [developer example environment](example-environment.md) for versions.
+
 Use the `changeTrust` operation:
 
 ```js
@@ -31,6 +33,10 @@ StellarSdk.Operation.changeTrust({
 If you leave out `limit`, the SDK uses the maximum limit.
 
 Creating and removing a trustline were tested on the Stellar testnet in December 2026 with @stellar/stellar-sdk 17.5.0 and Node.js 24.
+
+## Expected result
+
+When included in a successful testnet transaction, the `changeTrust` operation creates a trustline for the specified asset and issuer. The account's reserve requirement increases. Removing a zero-balance trustline with a zero limit releases the corresponding reserve. The network response includes a transaction hash; inspect the account's balances to verify the trustline.
 
 ## Removing a trustline
 

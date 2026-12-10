@@ -124,6 +124,15 @@
         </div>
       </div>
       <p class="safety-note"><span>ⓘ</span> The generated example only builds an unsigned transaction envelope. It does not contain signing keys, request signatures, or send funds.</p>
+      <div class="xdr-inspector" id="xdr-inspector">
+        <div class="xdr-heading"><div><div class="eyebrow">READ THE ENVELOPE</div><h3>Transaction XDR inspector<span class="heading-period">.</span></h3></div><p>Paste a Base64 transaction envelope to decode its fee, memo and operations locally in your browser.</p></div>
+        <label for="xdr-input">Base64 transaction XDR</label>
+        <textarea id="xdr-input" rows="4" spellcheck="false" autocomplete="off" placeholder="Paste unsigned or signed transaction XDR…"></textarea>
+        <div class="xdr-actions"><span>Testnet decoding · No signing or submission</span><button type="button" class="button button-primary" id="inspect-xdr">Inspect XDR <span>↗</span></button></div>
+        <div id="xdr-message" class="explorer-message" role="status" aria-live="polite">The Stellar SDK is loaded only when you inspect an envelope. An internet connection is required.</div>
+        <div id="xdr-results" class="xdr-results" hidden></div>
+        <p class="xdr-footnote">Decoding does not validate signatures, confirm ledger inclusion, or prove that a transaction is safe. Always verify network, source, destination, amount and fee before signing. <a href="https://github.com/DanbabaJr/Voltmind/blob/main/guides/transaction-xdr.md" target="_blank" rel="noreferrer">Read the XDR guide ↗</a></p>
+      </div>
     </section>
 
     <section class="section quiz-section" id="knowledge-check">

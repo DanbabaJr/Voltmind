@@ -4,11 +4,11 @@ This guide sends XLM between two accounts on the Stellar test network. Testnet f
 
 ## Before you start
 
-Tested on the Stellar testnet in December 2026 with @stellar/stellar-sdk 17.5.0 and Node.js 24.
+Use Node.js 22.12.0 or newer and pin `@stellar/stellar-sdk` to 17.5.0. See the [developer example environment](example-environment.md) for version sources and compatibility notes.
 
 - Node.js installed
 - Two testnet accounts, both funded with Friendbot
-- The Stellar JavaScript SDK: `npm install @stellar/stellar-sdk`
+- The Stellar JavaScript SDK: `npm install @stellar/stellar-sdk@17.5.0`
 
 Never use a real account's secret key in practice code. Keep testnet secret keys out of source files and public repositories.
 
@@ -53,14 +53,14 @@ console.log("Transaction hash:", result.hash);
 
 ## Run the example
 
-Save the code as `send-payment.js`. In a Bash terminal, enter your testnet secret key without displaying it, then run the script:
+Initialize a project with `npm init -y` and `npm pkg set type=module`, then save the code as `send-payment.mjs`. In a Bash terminal, enter your testnet secret key without displaying it, then run the script:
 
 ```bash
 printf "Testnet secret key: "
 read -r -s STELLAR_SECRET_KEY
 printf "\n"
 export STELLAR_SECRET_KEY
-node send-payment.js
+node send-payment.mjs
 ```
 
 The secret key is read from the terminal and passed to the script through an environment variable. It is not written into the JavaScript file. Do not print the variable or commit it to the repository.

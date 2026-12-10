@@ -143,10 +143,10 @@ stellar keys address alice
 Deploy the contract:
 
 ```bash
-stellar contract deploy \\
-  --wasm target/wasm32v1-none/release/hello_world.wasm \\
-  --source-account alice \\
-  --network testnet \\
+stellar contract deploy \
+  --wasm target/wasm32v1-none/release/hello_world.wasm \
+  --source-account alice \
+  --network testnet \
   --alias hello_world
 ```
 

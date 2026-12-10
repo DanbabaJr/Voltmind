@@ -430,4 +430,101 @@
     renderQuestion();
   }
 
+  const paymentCodeButton = document.querySelector("#generate-payment-code");
+  if (paymentCodeButton) {
+    const playgroundMessage = document.querySelector("#playground-message");
+    const paymentCode = document.querySelector("#payment-code");
+    const output = document.querySelector("#payment-code-output");
+    let generatedPaymentCode = "";
+    paymentCodeButton.addEventListener("click", () => {
+      const source = document.querySelector("#payment-source").value.trim();
+      const destination = document.querySelector("#payment-destination").value.trim();
+      const amount = document.querySelector("#payment-amount").value.trim();
+      const memo = document.querySelector("#payment-memo").value;
+      const publicKeyPattern = /^G[A-Z2-7]{55}$/;
+      if (!publicKeyPattern.test(source) || !publicKeyPattern.test(destination)) {
+        playgroundMessage.textContent = "Enter valid 56-character Stellar public keys for both accounts. Secret keys are not accepted.";
+        playgroundMessage.className = "explorer-message error";
+        output.hidden = true;
+        return;
+      }
+      if (!/^(?:0|[1-9]\\d{0,11})(?:\\.\\d{1,7})?$/.test(amount) || Number(amount) <= 0) {
+        playgroundMessage.textContent = "Enter a positive XLM amount with no more than seven decimal places.";
+        playgroundMessage.className = "explorer-message error";
+        output.hidden = true;
+        return;
+      }
+      if (new TextEncoder().encode(memo).length > 28) {
+        playgroundMessage.textContent = "Stellar text memos must be no more than 28 bytes.";
+        playgroundMessage.className = "explorer-message error";
+        output.hidden = true;
+        return;
+      }
+      const lines = [
+        'import * as StellarSdk from "@stellar/stellar-sdk";',
+        "",
+        'const server = new StellarSdk.Horizon.Server("https://horizon-testnet.stellar.org");',
+        'const sourcePublicKey = ' + JSON.stringify(source) + ';',
+        'const destinationPublicKey = ' + JSON.stringify(destination) + ';',
+        'const amount = ' + JSON.stringify(amount) + ';',
+        "",
+        "async function buildUnsignedPayment() {",
+        "  // Load the source account sequence and current network fee.",
+        "  const sourceAccount = await server.loadAccount(sourcePublicKey);",
+        "  const fee = await server.fetchBaseFee();",
+        "",
+        "  let builder = new StellarSdk.TransactionBuilder(sourceAccount, {",
+        "    fee: String(fee),",
+        "    networkPassphrase: StellarSdk.Networks.TESTNET,",
+        "  }).addOperation(",
+        "    StellarSdk.Operation.payment({",
+        "      destination: destinationPublicKey,",
+        "      asset: StellarSdk.Asset.native(),",
+        "      amount,",
+        "    })",
+        "  );"
+      ];
+      if (memo) {
+        lines.push(
+          "",
+          "  // Optional transaction memo.",
+          "  builder = builder.addMemo(StellarSdk.Memo.text(" + JSON.stringify(memo) + "));"
+        );
+      }
+      lines.push(
+        "",
+        "  const transaction = builder.setTimeout(180).build();",
+        '  console.log("Unsigned transaction XDR:", transaction.toXDR());',
+        "  return transaction;",
+        "}",
+        "",
+        "buildUnsignedPayment().catch(console.error);",
+        "",
+        "// This example builds only. It does not sign or submit the transaction."
+      );
+      generatedPaymentCode = lines.join("\\n");
+      paymentCode.textContent = generatedPaymentCode;
+      output.hidden = false;
+      playgroundMessage.textContent = "Payment code generated locally. No network request was made and no transaction was signed or submitted.";
+      playgroundMessage.className = "explorer-message success";
+    });
+    document.querySelector("#copy-payment-code").addEventListener("click", async (event) => {
+      if (!generatedPaymentCode) return;
+      const button = event.currentTarget;
+      try {
+        await navigator.clipboard.writeText(generatedPaymentCode);
+        button.textContent = "Copied";
+      } catch {
+        const temporary = document.createElement("textarea");
+        temporary.value = generatedPaymentCode;
+        document.body.appendChild(temporary);
+        temporary.select();
+        const copied = document.execCommand("copy");
+        temporary.remove();
+        button.textContent = copied ? "Copied" : "Select code to copy";
+      }
+      setTimeout(() => { button.textContent = "Copy code"; }, 1800);
+    });
+  }
+
 })();

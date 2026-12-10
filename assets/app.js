@@ -1,3 +1,5 @@
+import { horizonErrorMessage, isRetryableHorizonStatus, isStellarPublicKey, isTransactionHash, retryDelayMs } from "./explorer-utils.mjs";
+
 (() => {
   "use strict";
 
@@ -61,22 +63,13 @@
         });
         const data = await response.json().catch(() => ({}));
         if (!response.ok) {
-          const error = new Error(data.detail || data.title || "The Horizon service returned an error.");
+          const error = new Error(horizonErrorMessage(response.status));
           error.status = response.status;
-          error.retryAfter = response.headers.get("Retry-After");
-          if ([429, 502, 503, 504].includes(response.status) && attempt === 0) {
-            const retrySeconds = Number(error.retryAfter);
-            const delay = Number.isFinite(retrySeconds) && retrySeconds > 0
-              ? Math.min(retrySeconds * 1000, 3000)
-              : 800;
+          if (isRetryableHorizonStatus(response.status) && attempt === 0) {
+            await wait(retryDelayMs(response.headers.get("Retry-After")), signal);
             attempt += 1;
-            await wait(delay, signal);
             continue;
           }
-          if (response.status === 404) error.message = "No matching record was found on Stellar testnet. Check the identifier and network.";
-          else if (response.status === 400) error.message = "Horizon could not understand this request. Check the identifier and try again.";
-          else if (response.status === 429) error.message = "Stellar Horizon is rate-limiting requests. Wait a moment before trying again.";
-          else if (response.status >= 500) error.message = "Stellar Horizon is temporarily unavailable. Please try again shortly.";
           throw error;
         }
         return data;
@@ -251,7 +244,7 @@
     event.preventDefault();
     if (state.busy) return;
     const value = input.value.trim();
-    const valid = state.mode === "account" ? /^G[A-Z2-7]{55}$/.test(value) : /^[a-fA-F0-9]{64}$/.test(value);
+    const valid = state.mode === "account" ? isStellarPublicKey(value) : isTransactionHash(value);
     if (!valid) {
       results.hidden = true;
       setMessage(state.mode === "account" ? "That does not look like a Stellar public key. It should start with G and contain 56 characters. Secret keys start with S and are not accepted." : "That does not look like a transaction hash. Enter 64 hexadecimal characters.", "error");

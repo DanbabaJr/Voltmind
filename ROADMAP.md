@@ -14,6 +14,7 @@ Voltmind is being built as a practical entry point to Stellar: learn the concept
 - [x] Plain-English Stellar glossary.
 - [x] Four-question interactive knowledge check with explanations.
 - [x] Local payment code builder that generates unsigned testnet XLM transaction code without handling secret keys.
+- [x] Publish the complete nine-guide documentation library and link every guide from the website.
 
 ## Next priorities
 
@@ -27,6 +28,7 @@ Voltmind is being built as a practical entry point to Stellar: learn the concept
 ### 2. Interactive learning
 
 - [ ] Add small knowledge checks to each guide.
+- [ ] Add a documentation review checklist and automated link validation for all internal and official references.
 - [x] Add an interactive transaction lifecycle visualizer that explains envelope, signatures, submission, validation and ledger inclusion.
 - [x] Add a glossary with plain-English definitions and links to official references.
 - [x] Add an interactive knowledge check to the website.

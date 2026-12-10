@@ -24,6 +24,8 @@ The examples below read the secrets from the process environment and do not prin
 
 ## 2. Install the JavaScript SDK
 
+**Environment:** Node.js 22.12.0 or newer and `@stellar/stellar-sdk` 17.5.0. See the [developer example environment](example-environment.md).
+
 ```bash
 mkdir stellar-test-asset
 cd stellar-test-asset

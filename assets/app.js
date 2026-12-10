@@ -527,4 +527,65 @@
     });
   }
 
+  const inspectXdrButton = document.querySelector("#inspect-xdr");
+  if (inspectXdrButton) {
+    const xdrInput = document.querySelector("#xdr-input");
+    const xdrMessage = document.querySelector("#xdr-message");
+    const xdrResults = document.querySelector("#xdr-results");
+    let stellarSdkPromise;
+    inspectXdrButton.addEventListener("click", async () => {
+      const encoded = xdrInput.value.replace(/\\s+/g, "");
+      xdrResults.hidden = true;
+      if (!encoded || encoded.length > 100000 || !/^[A-Za-z0-9+/]+={0,2}$/.test(encoded)) {
+        xdrMessage.textContent = "Paste a valid Base64 transaction envelope (maximum 100 KB).";
+        xdrMessage.className = "explorer-message error";
+        return;
+      }
+      inspectXdrButton.disabled = true;
+      inspectXdrButton.textContent = "Decoding…";
+      xdrMessage.textContent = "Loading the Stellar JavaScript SDK and decoding the envelope…";
+      xdrMessage.className = "explorer-message";
+      try {
+        stellarSdkPromise ||= import("https://esm.sh/@stellar/stellar-sdk@17.5.0?bundle");
+        const StellarSdk = await stellarSdkPromise;
+        const transaction = StellarSdk.TransactionBuilder.fromXdr(encoded, StellarSdk.Networks.TESTNET);
+        const operations = Array.isArray(transaction.operations) ? transaction.operations : [];
+        const feeStroops = Number(transaction.fee);
+        const feeXlm = Number.isFinite(feeStroops) ? (feeStroops / 10000000).toFixed(7) : "Unknown";
+        const memo = transaction.memo;
+        const memoValue = memo?.value == null ? "None" : String(memo.value);
+        const operationCards = operations.map((operation, index) => {
+          const details = [];
+          if (operation.destination) details.push("Destination: " + operation.destination);
+          if (operation.amount != null) details.push("Amount: " + operation.amount);
+          if (operation.asset_type === "native") details.push("Asset: XLM");
+          else if (operation.asset_code) details.push("Asset: " + operation.asset_code + (operation.asset_issuer ? " · " + shortKey(operation.asset_issuer) : ""));
+          if (operation.starting_balance != null) details.push("Starting balance: " + operation.starting_balance + " XLM");
+          return '<div class="xdr-operation"><span>OPERATION ' + (index + 1) + '</span><strong>' + escapeHtml(String(operation.type || "Unknown").replaceAll("_", " ")) + '</strong><p>' + escapeHtml(details.join(" · ") || "No additional summary available for this operation.") + '</p></div>';
+        }).join("");
+        xdrResults.innerHTML =
+          '<div class="xdr-summary-grid">' +
+          '<div class="metric"><span>Network context</span><strong>Testnet</strong></div>' +
+          '<div class="metric"><span>Fee</span><strong>' + escapeHtml(feeXlm) + ' XLM</strong></div>' +
+          '<div class="metric"><span>Memo type</span><strong>' + escapeHtml(memo?.type || "None") + '</strong></div>' +
+          '<div class="metric"><span>Operations</span><strong>' + operations.length + '</strong></div>' +
+          '</div><div class="result-subtitle">MEMO</div><p class="result-address">' + escapeHtml(memoValue) + '</p>' +
+          '<div class="result-subtitle">DECODED OPERATIONS</div>' +
+          (operationCards || '<p class="result-address">No operations were found in this envelope.</p>') +
+          '<p class="xdr-footnote">Decoded with the testnet network passphrase. This parser does not verify signatures, account sequence freshness, fee sufficiency, or ledger inclusion.</p>';
+        xdrResults.hidden = false;
+        xdrMessage.textContent = "XDR decoded successfully. Review every field before sending the envelope to a signer.";
+        xdrMessage.className = "explorer-message success";
+      } catch (error) {
+        xdrMessage.textContent = error.message?.includes("Failed to fetch")
+          ? "Could not load the Stellar SDK. Check your connection and try again."
+          : "Could not decode this envelope for Stellar testnet. Check that it is valid transaction XDR and uses the expected format.";
+        xdrMessage.className = "explorer-message error";
+      } finally {
+        inspectXdrButton.disabled = false;
+        inspectXdrButton.innerHTML = 'Inspect XDR <span>↗</span>';
+      }
+    });
+  }
+
 })();

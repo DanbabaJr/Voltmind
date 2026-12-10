@@ -91,3 +91,14 @@ A newly funded account should show an XLM balance and a sequence number. Account
 - [Stellar JavaScript SDK](https://stellar.github.io/js-stellar-sdk/)
 - [Stellar CLI](https://developers.stellar.org/docs/tools/developer-tools)
 - [Friendbot](https://friendbot.stellar.org/)
+
+## Quick check
+
+**What does Friendbot provide on Stellar testnet?**
+
+<details>
+<summary>Reveal answer</summary>
+
+It funds a newly created testnet account with test XLM. It does not provide real money.
+
+</details>

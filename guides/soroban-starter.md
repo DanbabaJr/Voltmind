@@ -26,7 +26,7 @@ You will need:
 - Stellar CLI.
 - A Stellar testnet account for deployment and invocation.
 
-The current official setup guide requires Rust 1.84.0 or newer and the `wasm32v1-none` target. Versions can evolve, so confirm the requirements in the official [Soroban installation guide](https://developers.stellar.org/docs/build/smart-contracts/getting-started/setup).
+The Soroban toolchain evolves. The current upstream hello-world example declares Rust 1.92.0 and `soroban-sdk 30.0.0`; treat the generated project's `Cargo.toml` and official [Soroban installation guide](https://developers.stellar.org/docs/build/smart-contracts/getting-started/setup) as authoritative for your environment.
 
 ## Install the toolchain
 
@@ -77,7 +77,31 @@ cd soroban-hello-world
 
 The generated workspace includes a `contracts/hello-world` crate with Rust source and tests. Follow the official [Hello World contract tutorial](https://developers.stellar.org/docs/build/smart-contracts/getting-started/hello-world) to understand the current source structure and contract code.
 
-A Soroban contract commonly uses the `soroban-sdk` crate. A minimal contract has an exported contract type and implementation. The official tutorial provides the current complete source, project structure and test harness; use it as the canonical copyable example.
+Add a test in `contracts/hello_world/src/test.rs`:
+
+```rust
+#![cfg(test)]
+use super::*;
+use soroban_sdk::{vec, Env, String};
+
+#[test]
+fn test_hello() {
+    let env = Env::default();
+    let contract_id = env.register(HelloContract, ());
+    let client = HelloContractClient::new(&env, &contract_id);
+    let result = client.hello(&String::from_str(&env, "Dev"));
+    assert_eq!(
+        result,
+        vec![
+            &env,
+            String::from_str(&env, "Hello"),
+            String::from_str(&env, "Dev"),
+        ]
+    );
+}
+```
+
+The example follows the current upstream test structure. Run the generated workspace tests before building the WASM artifact.
 
 ## Build, test and deploy on testnet
 

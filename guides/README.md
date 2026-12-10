@@ -12,18 +12,18 @@ This is the complete documentation index. The guides are linked from the Voltmin
 
 ## Accounts and assets
 
-10. [Create and Fund a Stellar Testnet Account](account-creation.md) — generate a keypair and fund a testnet account using the CLI or JavaScript.
-11. [Issue a Test Asset](asset-issuance.md) — establish a trustline and distribute an issued asset using the JavaScript SDK.
+- **6.** [Create and Fund a Stellar Testnet Account](account-creation.md) — generate a keypair and fund a testnet account using the CLI or JavaScript.
+- **7.** [Issue a Test Asset](asset-issuance.md) — establish a trustline and distribute an issued asset using the JavaScript SDK.
 
 ## Use the Voltmind tools
 
-- **6.** [Explorer Reference](explorer-reference.md) — account and transaction lookup, paginated history, error handling and safety.
-- **7.** [Payment Code Builder](payment-code-builder.md) — generate unsigned testnet payment code, run it locally and understand its limits.
-- **8.** [Transaction XDR](transaction-xdr.md) — serialize and decode transaction envelopes with the current JavaScript SDK API.
+- **8.** [Explorer Reference](explorer-reference.md) — account and transaction lookup, paginated history, error handling and safety.
+- **9.** [Payment Code Builder](payment-code-builder.md) — generate unsigned testnet payment code, run it locally and understand its limits.
+- **10.** [Transaction XDR](transaction-xdr.md) — serialize and decode transaction envelopes with the current JavaScript SDK API.
 
 ## Continue into smart contracts
 
-- **9.** [Soroban Starter](soroban-starter.md) — Rust, Stellar CLI, WASM, testnet deployment and Soroban RPC.
+- **11.** [Soroban Starter](soroban-starter.md) — Rust, Stellar CLI, WASM, testnet deployment and Soroban RPC.
 
 ## Official documentation
 

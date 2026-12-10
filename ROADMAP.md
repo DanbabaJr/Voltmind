@@ -15,7 +15,7 @@ Voltmind is being built as a practical entry point to Stellar: learn the concept
 - [x] Four-question interactive knowledge check with explanations.
 - [x] Local payment code builder that generates unsigned testnet XLM transaction code without handling secret keys.
 - [x] Browser-based XDR inspector for decoding transaction envelopes and reviewing operation summaries without signing or submitting.
-- [x] Publish the complete eleven-guide documentation library and link every guide from the website.
+- [x] Publish the complete twelve-guide documentation library and link every guide from the website.
 - [x] Add account creation and testnet funding instructions.
 - [x] Add an issued-asset and trustline walkthrough using the JavaScript SDK.
 
@@ -40,6 +40,7 @@ Voltmind is being built as a practical entry point to Stellar: learn the concept
 
 - [x] Add copyable testnet examples for account creation, payments, trustlines and asset issuance.
 - [x] Add a Soroban starter path with safe testnet setup, build and deployment examples.
+- [x] Add a read-only Soroban RPC guide for contract method discovery and simulation.
 - [ ] Record SDK versions, prerequisites and expected output for every runnable example.
 
 ### 4. Public deployment

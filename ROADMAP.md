@@ -1,0 +1,43 @@
+# Voltmind roadmap
+
+Voltmind is being built as a practical entry point to Stellar: learn the concepts, inspect the test network, then build safely.
+
+## Available now
+
+- [x] Responsive landing page and learning path.
+- [x] Read-only Stellar testnet account lookup.
+- [x] Read-only transaction lookup with operation details.
+- [x] Links to the official Stellar documentation and Stellar Expert.
+- [x] Secret-key-free explorer design.
+- [x] Markdown quality checks and GitHub Pages deployment workflow.
+
+## Next priorities
+
+### 1. Verify and harden the explorer
+
+- [ ] Run browser-based checks against live testnet accounts and transactions.
+- [ ] Add clearer handling for Horizon rate limits and temporary outages.
+- [ ] Add pagination for accounts with long transaction histories.
+- [ ] Verify minimum-balance estimates against current network reserve parameters.
+
+### 2. Interactive learning
+
+- [ ] Add small knowledge checks to each guide.
+- [ ] Add a transaction lifecycle visualizer that explains envelope, signatures, fee, submission and ledger inclusion.
+- [ ] Add a glossary with plain-English definitions and links to official references.
+
+### 3. Developer cookbook
+
+- [ ] Add tested, copyable examples for account creation, payments, trustlines and asset issuance.
+- [ ] Add a Soroban starter path with safe testnet examples.
+- [ ] Record SDK versions, prerequisites and expected output for every runnable example.
+
+## Project principles
+
+1. **Testnet first:** learning exercises must not require real funds.
+2. **No secret collection:** Voltmind must never ask visitors to paste secret keys or seed phrases into the website.
+3. **Verify before publishing:** code examples must be run and their expected output documented.
+4. **Prefer official sources:** explain concepts in our own words and link to Stellar's maintained documentation.
+5. **Small, reviewable contributions:** agree on scope in an issue before starting a new guide or feature.
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for contribution requirements.

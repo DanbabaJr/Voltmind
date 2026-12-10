@@ -75,7 +75,28 @@ stellar contract init soroban-hello-world
 cd soroban-hello-world
 ```
 
-The generated workspace includes a `contracts/hello-world` crate with Rust source and tests. Follow the official [Hello World contract tutorial](https://developers.stellar.org/docs/build/smart-contracts/getting-started/hello-world) to understand the current source structure and contract code.
+The generated workspace includes a `contracts/hello_world` crate with Rust source and tests. The following contract mirrors the current official [Stellar Soroban hello-world example](https://github.com/stellar/soroban-examples/tree/main/hello_world). Check the generated `Cargo.toml` for its SDK and Rust versions; the upstream example currently declares `soroban-sdk 30.0.0` and Rust `1.92.0`.
+
+Replace `contracts/hello_world/src/lib.rs` with:
+
+```rust
+#![no_std]
+use soroban_sdk::{contract, contractimpl, vec, Env, String, Vec};
+
+#[contract]
+pub struct HelloContract;
+
+#[contractimpl]
+impl HelloContract {
+    pub fn hello(env: Env, to: String) -> Vec<String> {
+        vec![&env, String::from_str(&env, "Hello"), to]
+    }
+}
+
+mod test;
+```
+
+The contract returns a two-item vector containing `Hello` and the supplied name. The `#[contractimpl]` macro generates a client API that the test module can use.
 
 Add a test in `contracts/hello_world/src/test.rs`:
 

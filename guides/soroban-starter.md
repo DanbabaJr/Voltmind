@@ -30,9 +30,25 @@ The current official setup guide requires Rust 1.84.0 or newer and the `wasm32v1
 
 ## Install the toolchain
 
-Install Rust using the official [rustup instructions](https://www.rust-lang.org/tools/install). Then follow Stellar's current CLI installation instructions:
+Install Rust using the official [rustup instructions](https://www.rust-lang.org/tools/install). Then add the WASM target:
 
-[Install the Stellar CLI](https://developers.stellar.org/docs/tools/developer-tools).
+```bash
+rustup target add wasm32v1-none
+```
+
+Install the Stellar CLI on macOS or Linux with the official installer:
+
+```bash
+curl -fsSL https://github.com/stellar/stellar-cli/raw/main/install.sh | sh
+```
+
+Or install it from source with Cargo:
+
+```bash
+cargo install --locked stellar-cli
+```
+
+See [Install the Stellar CLI](https://developers.stellar.org/docs/tools/developer-tools) for Windows and other methods.
 
 Once Rust and the CLI are installed, check that the commands are available:
 

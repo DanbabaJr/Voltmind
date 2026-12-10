@@ -23,7 +23,8 @@ This is the complete documentation index. The guides are linked from the Voltmin
 
 ## Continue into smart contracts
 
-- **11.** [Soroban Starter](soroban-starter.md) — Rust, Stellar CLI, WASM, testnet deployment and Soroban RPC.
+- **11.** [Soroban Starter](soroban-starter.md) — Rust, Stellar CLI, WASM and testnet deployment.
+- **12.** [Query a Soroban Contract](soroban-contract-query.md) — inspect a deployed contract and simulate read-only calls with JavaScript.
 
 ## Official documentation
 

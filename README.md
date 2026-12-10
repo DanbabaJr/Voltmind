@@ -54,7 +54,11 @@ Opening the page directly as a `file://` URL may work, but using a local web ser
 
 ## Deployment
 
-A GitHub Actions workflow in `.github/workflows/pages.yml` is configured to deploy the static site to GitHub Pages on pushes to `main`. The repository's Pages site must first be enabled with **GitHub Actions** as the build and deployment source. The workflow currently cannot enable it automatically because the connected GitHub integration does not have permission to create the Pages site.
+The site is a static website and requires no build step. It is configured for Vercel in [`vercel.json`](vercel.json): the repository root is the site output, clean URLs are enabled, and basic security/cache headers are set.
+
+A GitHub Actions workflow in `.github/workflows/pages.yml` is also ready for GitHub Pages. GitHub Pages setup is currently blocked because the connected GitHub integration cannot create the repository's Pages site (GitHub returns `Resource not accessible by integration`). No public production URL is claimed until a hosting provider confirms a successful deployment.
+
+To publish through Vercel, connect the GitHub repository to the Vercel project and use the repository root as the project root. No framework preset, build command, or separate output directory is required.
 
 ## Contributing
 

@@ -21,7 +21,12 @@ const server = new StellarSdk.Horizon.Server(
   "https://horizon-testnet.stellar.org"
 );
 
-const source = StellarSdk.Keypair.fromSecret("YOUR_TESTNET_SECRET_KEY");
+const sourceSecret = process.env.STELLAR_SECRET_KEY;
+if (!sourceSecret) {
+  throw new Error("Set STELLAR_SECRET_KEY before running this script.");
+}
+
+const source = StellarSdk.Keypair.fromSecret(sourceSecret);
 const destination = "DESTINATION_PUBLIC_KEY";
 
 const account = await server.loadAccount(source.publicKey());
@@ -45,6 +50,20 @@ tx.sign(source);
 const result = await server.submitTransaction(tx);
 console.log("Transaction hash:", result.hash);
 ```
+
+## Run the example
+
+Save the code as `send-payment.js`. In a Bash terminal, enter your testnet secret key without displaying it, then run the script:
+
+```bash
+printf "Testnet secret key: "
+read -r -s STELLAR_SECRET_KEY
+printf "\n"
+export STELLAR_SECRET_KEY
+node send-payment.js
+```
+
+The secret key is read from the terminal and passed to the script through an environment variable. It is not written into the JavaScript file. Do not print the variable or commit it to the repository.
 
 ## What each part does
 

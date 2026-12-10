@@ -4,7 +4,7 @@ export const isRetryableHorizonStatus = (status) => [429, 502, 503, 504].include
 export const retryDelayMs = (retryAfter, now = Date.now()) => {
   if (retryAfter == null || retryAfter === "") return 800;
   const seconds = Number(retryAfter);
-  if (Number.isFinite(seconds) && seconds > 0) return Math.min(seconds * 1000, 3000);
+  if (Number.isFinite(seconds) && seconds >= 0) return seconds === 0 ? 800 : Math.min(seconds * 1000, 3000);
   const timestamp = Date.parse(retryAfter);
   if (Number.isFinite(timestamp)) return Math.max(0, Math.min(timestamp - now, 3000));
   return 800;

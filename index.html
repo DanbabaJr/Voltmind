@@ -97,6 +97,34 @@
       </div>
     </section>
 
+    <section class="section playground-section" id="playground">
+      <div class="section-heading">
+        <div><div class="eyebrow">YOUR FIRST TRANSACTION, WITHOUT THE RISK</div><h2>Payment code builder<span class="heading-period">.</span></h2></div>
+        <p>Fill in a few details and generate a JavaScript example for an unsigned Stellar testnet payment transaction.</p>
+      </div>
+      <div class="playground-panel">
+        <div class="playground-form">
+          <label for="payment-source">Source account public key</label>
+          <input id="payment-source" type="text" inputmode="text" autocomplete="off" spellcheck="false" maxlength="56" placeholder="G…">
+          <label for="payment-destination">Destination account public key</label>
+          <input id="payment-destination" type="text" inputmode="text" autocomplete="off" spellcheck="false" maxlength="56" placeholder="G…">
+          <div class="playground-inline">
+            <div><label for="payment-amount">Amount (XLM)</label><input id="payment-amount" type="text" inputmode="decimal" placeholder="1.5"></div>
+            <div><label for="payment-memo">Memo (optional)</label><input id="payment-memo" type="text" maxlength="28" placeholder="Invoice 104"></div>
+          </div>
+          <button type="button" class="button button-primary" id="generate-payment-code">Generate payment code <span>↗</span></button>
+          <p class="playground-note">Use public keys only. Never enter a secret key or recovery phrase.</p>
+          <div id="playground-message" class="explorer-message" role="status" aria-live="polite">This tool generates code locally; it does not sign or submit transactions.</div>
+        </div>
+        <div class="playground-output" id="payment-code-output" hidden>
+          <div class="playground-output-head"><span>GENERATED JAVASCRIPT · TESTNET</span><button type="button" id="copy-payment-code" class="history-more">Copy code</button></div>
+          <pre><code id="payment-code"></code></pre>
+          <p>Install <code>@stellar/stellar-sdk</code> version 17.5.0, save this as <code>payment-builder.mjs</code>, and run it with Node.js. The output is unsigned XDR for review or wallet signing elsewhere.</p>
+        </div>
+      </div>
+      <p class="safety-note"><span>ⓘ</span> The generated example only builds an unsigned transaction envelope. It does not contain signing keys, request signatures, or send funds.</p>
+    </section>
+
     <section class="section quiz-section" id="knowledge-check">
       <div class="section-heading">
         <div><div class="eyebrow">CHECK YOUR UNDERSTANDING</div><h2>Quick knowledge check<span class="heading-period">.</span></h2></div>

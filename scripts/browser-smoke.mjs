@@ -87,7 +87,7 @@ try {
   console.log("PASS no uncaught browser runtime errors");
 
   const cdnPage = await browser.newPage();
-  const cdnResponse = await cdnPage.goto("https://raw.githack.com/DanbabaJr/Voltmind/main/index.html", {
+  const cdnResponse = await cdnPage.goto("https://rawcdn.githack.com/DanbabaJr/Voltmind/main/index.html", {
     waitUntil: "domcontentloaded",
     timeout: 60000,
   });

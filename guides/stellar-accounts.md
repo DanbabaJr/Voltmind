@@ -21,9 +21,9 @@ Every account must hold a minimum balance of XLM:
 
 - The base reserve is 0.5 XLM.
 - A basic account needs 2 base reserves, which is 1 XLM.
-- Each extra entry (a trustline, offer, signer, or data entry) adds another 0.5 XLM to the minimum. An account can have at most 1,000 entries.
+- Each extra entry (a trustline, offer, signer, or data entry) adds another 0.5 XLM to the minimum.
 
-Validators can vote to change the base reserve, but this is uncommon. Check the official docs for the current value.
+Validators can vote to change the base reserve, but this is uncommon. Check the official docs for the current value. Sponsored reserves can change which account is responsible for holding the required XLM.
 
 ## Trustlines
 
@@ -39,5 +39,6 @@ An account can have more than one signer and can require a certain total signing
 
 ## Where to learn more
 
-- Official docs: https://developers.stellar.org
-- Stellar Laboratory: https://lab.stellar.org
+- [Minimum balance](https://developers.stellar.org/docs/learn/fundamentals/stellar-data-structures/accounts#minimum-balance)
+- [Official Stellar docs](https://developers.stellar.org)
+- [Stellar Laboratory](https://lab.stellar.org)

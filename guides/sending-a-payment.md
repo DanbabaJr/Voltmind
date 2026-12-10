@@ -3,12 +3,14 @@
 This guide sends XLM between two accounts on the Stellar test network. Testnet funds have no real value.
 
 ## Before you start
+
 Tested on the Stellar testnet in December 2026 with @stellar/stellar-sdk 17.5.0 and Node.js 24.
+
 - Node.js installed
 - Two testnet accounts, both funded with Friendbot
 - The Stellar JavaScript SDK: `npm install @stellar/stellar-sdk`
 
-Never use a real account's secret key in practice code.
+Never use a real account's secret key in practice code. Keep testnet secret keys out of source files and public repositories.
 
 ## Example
 
@@ -53,11 +55,12 @@ console.log("Transaction hash:", result.hash);
 
 ## If it fails
 
-- The destination account must exist, or the payment must be at least the minimum balance.
+- The destination account must already exist. A Payment operation does not create a new account. To create one, use the Create Account operation and fund it with at least the current minimum balance.
 - The source account needs enough XLM to cover the amount, the fee, and its reserve.
 - Make sure the network passphrase matches the network you are using.
 
 ## Learn more
 
-- https://developers.stellar.org
-- https://lab.stellar.org
+- [Payments](https://developers.stellar.org/docs/learn/fundamentals/transactions/operations-and-transactions)
+- [Official Stellar docs](https://developers.stellar.org)
+- [Stellar Laboratory](https://lab.stellar.org)

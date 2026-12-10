@@ -59,3 +59,14 @@ Account public keys, transaction hashes, balances and ledger activity are public
 - External explorer: [Stellar Expert testnet](https://stellar.expert/explorer/testnet).
 
 The browser calls Horizon directly. There is no Voltmind backend or API key in this lookup flow.
+
+## Quick check
+
+**Does Voltmind's explorer ever need your secret key?**
+
+<details>
+<summary>Reveal answer</summary>
+
+No. It reads public testnet ledger data. Never enter secret keys or recovery phrases.
+
+</details>

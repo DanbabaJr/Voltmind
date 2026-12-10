@@ -26,6 +26,10 @@ This is the complete documentation index. The guides are linked from the Voltmin
 - **11.** [Soroban Starter](soroban-starter.md) — Rust, Stellar CLI, WASM and testnet deployment.
 - **12.** [Query a Soroban Contract](soroban-contract-query.md) — inspect a deployed contract and simulate read-only calls with JavaScript.
 
+## Developer environment
+
+- **Example environment:** [SDK versions, Node.js/Rust/CLI prerequisites, network endpoints and expected results](example-environment.md).
+
 ## Official documentation
 
 - [Stellar Developer Docs](https://developers.stellar.org/docs)

@@ -6,13 +6,14 @@ Voltmind is an open-source, beginner-friendly learning hub for the Stellar ecosy
 
 ## Explore Voltmind
 
-The project includes a responsive landing page, an interactive testnet explorer, a transaction lifecycle visualizer, a short knowledge check, a no-signing payment code builder, a nine-guide documentation library and a public [development roadmap](ROADMAP.md). Open `index.html` locally, or visit the GitHub Pages deployment after Pages is enabled for this repository.
+The project includes a responsive landing page, an interactive testnet explorer, a transaction lifecycle visualizer, a short knowledge check, a no-signing payment code builder, an in-browser XDR inspector and a nine-guide documentation library and a public [development roadmap](ROADMAP.md). Open `index.html` locally, or visit the GitHub Pages deployment after Pages is enabled for this repository.
 
 - **Account explorer:** inspect public account balances, sequence number, subentries, signers, trustlines, recent transactions and operations, with paginated transaction history.
 - **Transaction explorer:** inspect transaction status, ledger, fee, source account, memo and included operations.
 - **Transaction visualizer:** step through the lifecycle from building and signing an envelope to network validation and ledger confirmation.
 - **Knowledge check:** answer four beginner questions and get immediate explanations.
 - **Payment code builder:** generate a JavaScript example for an unsigned testnet XLM payment; the tool never signs or submits it.
+- **XDR inspector:** decode unsigned, signed or fee-bump transaction envelopes in the browser and review fees, memos and operations. It does not sign or submit transactions.
 - **Learning path:** follow the guides from Stellar fundamentals through accounts, payments, trustlines and a quick-reference glossary.
 - **Safe by default:** the explorer is read-only, uses the public testnet Horizon API, and never requests secret keys or signs transactions.
 

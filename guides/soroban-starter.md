@@ -156,6 +156,10 @@ See the official [Deploy a contract](https://developers.stellar.org/docs/build/s
 
 ## Connect from JavaScript
 
+For a complete read-only contract discovery and query example using Soroban RPC, continue to [Inspect and Query a Soroban Contract](soroban-contract-query.md).
+
+
+
 The JavaScript SDK supports Soroban RPC and contract clients. The official SDK walkthrough demonstrates creating a contract client, simulating a call, and then signing and sending it:
 
 [Invoke a contract with the JavaScript SDK](https://stellar.github.io/js-stellar-sdk/guides/06-invoke-a-contract/).

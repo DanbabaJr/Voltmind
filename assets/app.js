@@ -52,7 +52,8 @@
     const signal = controller.signal;
     let attempt = 0;
     while (attempt < 2) {
-      const timeout = setTimeout(() => controller.abort(), 15000);
+      let timedOut = false;
+      const timeout = setTimeout(() => { timedOut = true; controller.abort(); }, 15000);
       try {
         const response = await fetch(HORIZON + path, {
           headers: { Accept: "application/json" },
@@ -81,8 +82,8 @@
         return data;
       } catch (error) {
         if (error.name === "AbortError") {
-          if (signal?.aborted) throw error;
-          throw new Error("The request timed out after 15 seconds. Please try again.");
+          if (timedOut) throw new Error("The request timed out after 15 seconds. Please try again.");
+          throw error;
         }
         if (error instanceof TypeError) throw new Error("Could not reach Stellar Horizon. Check your internet connection and try again.");
         throw error;

@@ -19,6 +19,8 @@ Voltmind's Payment Code Builder stops after building and printing unsigned XDR. 
 
 ## Generate XDR with the JavaScript SDK
 
+**Environment:** Node.js 22.12.0 or newer and `@stellar/stellar-sdk` 17.5.0. See the [developer example environment](example-environment.md).
+
 The following example creates an unsigned testnet transaction. It uses public account data and does not require a secret key.
 
 ```js

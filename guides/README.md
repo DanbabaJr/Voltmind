@@ -10,6 +10,11 @@ This is the complete documentation index. The guides are linked from the Voltmin
 - **4.** [Trustlines Explained](trustlines.md) — how accounts opt in to issued assets and manage trustline reserves.
 - **5.** [Stellar Glossary](glossary.md) — quick definitions and important distinctions.
 
+## Accounts and assets
+
+10. [Create and Fund a Stellar Testnet Account](account-creation.md) — generate a keypair and fund a testnet account using the CLI or JavaScript.
+11. [Issue a Test Asset](asset-issuance.md) — establish a trustline and distribute an issued asset using the JavaScript SDK.
+
 ## Use the Voltmind tools
 
 - **6.** [Explorer Reference](explorer-reference.md) — account and transaction lookup, paginated history, error handling and safety.

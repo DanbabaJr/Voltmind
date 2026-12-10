@@ -11,7 +11,7 @@ const pageErrors = [];
 page.on("pageerror", (error) => pageErrors.push(error.message));
 
 try {
-  await page.goto(baseUrl, { waitUntil: "networkidle", timeout: 30000 });
+  await page.goto(baseUrl, { waitUntil: "domcontentloaded", timeout: 30000 });
   assert.match(await page.title(), /Voltmind/, "site title should identify Voltmind");
 
   await page.locator("#lookup-input").fill("not-a-stellar-key");

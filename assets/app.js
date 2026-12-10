@@ -448,7 +448,7 @@
         output.hidden = true;
         return;
       }
-      if (!/^(?:0|[1-9]\\d{0,11})(?:\\.\\d{1,7})?$/.test(amount) || Number(amount) <= 0) {
+      if (!/^(?:0|[1-9]\d{0,11})(?:\.\d{1,7})?$/.test(amount) || Number(amount) <= 0) {
         playgroundMessage.textContent = "Enter a positive XLM amount with no more than seven decimal places.";
         playgroundMessage.className = "explorer-message error";
         output.hidden = true;
@@ -502,7 +502,7 @@
         "",
         "// This example builds only. It does not sign or submit the transaction."
       );
-      generatedPaymentCode = lines.join("\\n");
+      generatedPaymentCode = lines.join("\n");
       paymentCode.textContent = generatedPaymentCode;
       output.hidden = false;
       playgroundMessage.textContent = "Payment code generated locally. No network request was made and no transaction was signed or submitted.";

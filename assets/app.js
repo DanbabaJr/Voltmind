@@ -318,7 +318,12 @@
       document.querySelector("#quiz-score").textContent = "SCORE " + score + " / " + quizQuestions.length;
       document.querySelector("#quiz-progress-bar").style.width = ((questionIndex + 1) / quizQuestions.length * 100) + "%";
       hintEl.textContent = questionIndex === quizQuestions.length - 1 ? "You have reached the end." : "Answer recorded.";
-      checkButton.textContent = questionIndex === quizQuestions.length - 1 ? "See results / restart" : "Next question";
+      if (questionIndex === quizQuestions.length - 1) {
+        feedbackEl.textContent += " Final result: " + score + " out of " + quizQuestions.length + " correct.";
+        checkButton.textContent = "Restart quiz";
+      } else {
+        checkButton.textContent = "Next question";
+      }
     });
     renderQuestion();
   }

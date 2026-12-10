@@ -180,4 +180,71 @@
       setBusy(false);
     }
   });
+
+  const flowStages = [
+    {
+      kicker: "PREPARE THE ENVELOPE",
+      title: "Build the transaction",
+      description: "Your app loads the source account sequence number, chooses a fee, sets the network passphrase and adds one or more operations. The result is an unsigned transaction envelope.",
+      code: "TransactionBuilder → addOperation() → build()"
+    },
+    {
+      kicker: "AUTHORIZE THE ACTION",
+      title: "Sign the envelope",
+      description: "The required signer or signers authorize the transaction with their secret keys. Signatures prove authorization; they do not send the transaction to the network.",
+      code: "transaction.sign(keypair)"
+    },
+    {
+      kicker: "SEND TO HORIZON",
+      title: "Submit the transaction",
+      description: "Your app sends the signed envelope to a Horizon server. Horizon forwards it into the Stellar network's transaction processing pipeline.",
+      code: "server.submitTransaction(transaction)"
+    },
+    {
+      kicker: "NETWORK CONSENSUS",
+      title: "Validate and apply",
+      description: "Validators agree on the next ledger. The network checks signatures, sequence numbers, fees, balances and operation rules before applying a valid transaction.",
+      code: "Consensus → validation → ledger application"
+    },
+    {
+      kicker: "LEDGER RECORD",
+      title: "Confirm the result",
+      description: "Once included in a ledger, the transaction has a durable result. Your app can read its hash, ledger number, fee and operations from Horizon.",
+      code: "GET /transactions/{hash}"
+    }
+  ];
+  let flowIndex = 0;
+  const flowButtons = Array.from(document.querySelectorAll(".flow-step"));
+  const flowPrev = document.querySelector("#flow-prev");
+  const flowNext = document.querySelector("#flow-next");
+  const renderFlow = () => {
+    const stage = flowStages[flowIndex];
+    if (!stage) return;
+    document.querySelector("#flow-number").textContent = String(flowIndex + 1).padStart(2, "0");
+    document.querySelector("#flow-kicker").textContent = stage.kicker;
+    document.querySelector("#flow-title").textContent = stage.title;
+    document.querySelector("#flow-description").textContent = stage.description;
+    document.querySelector("#flow-code").textContent = stage.code;
+    document.querySelector("#flow-progress").textContent = "STEP " + (flowIndex + 1) + " OF " + flowStages.length;
+    flowPrev.disabled = flowIndex === 0;
+    flowNext.textContent = flowIndex === flowStages.length - 1 ? "Start again ↺" : "Next step →";
+    flowButtons.forEach((button, index) => {
+      const active = index === flowIndex;
+      button.classList.toggle("active", active);
+      button.setAttribute("aria-pressed", String(active));
+    });
+  };
+  flowButtons.forEach((button) => button.addEventListener("click", () => {
+    flowIndex = Number(button.dataset.step);
+    renderFlow();
+  }));
+  flowPrev.addEventListener("click", () => {
+    flowIndex = Math.max(0, flowIndex - 1);
+    renderFlow();
+  });
+  flowNext.addEventListener("click", () => {
+    flowIndex = flowIndex === flowStages.length - 1 ? 0 : flowIndex + 1;
+    renderFlow();
+  });
+  renderFlow();
 })();

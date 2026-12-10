@@ -19,3 +19,14 @@ Stellar has a **testnet**, a practice network where you can create accounts and 
 - Read the official docs at developers.stellar.org
 - [Stellar Accounts Explained](stellar-accounts.md)
 - [Sending Your First Payment (Testnet)](sending-a-payment.md)
+
+## Quick check
+
+**What is XLM primarily used for on Stellar?**
+
+<details>
+<summary>Reveal answer</summary>
+
+XLM is the native asset. It pays network fees and helps satisfy account minimum-balance requirements; it can also be transferred like other assets.
+
+</details>

@@ -133,3 +133,14 @@ A successful simulation is not a guarantee that a later transaction will be acce
 - [Stellar JavaScript SDK](https://stellar.github.io/js-stellar-sdk/)
 - [Soroban RPC reference](https://developers.stellar.org/docs/data/apis/rpc)
 - [Soroban smart contracts](https://developers.stellar.org/docs/build/smart-contracts)
+
+## Quick check
+
+**Why simulate a read-only contract call before submitting a transaction?**
+
+<details>
+<summary>Reveal answer</summary>
+
+Simulation lets you inspect the result without signing or applying a state-changing transaction on-chain.
+
+</details>

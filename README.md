@@ -8,7 +8,7 @@ Voltmind is an open-source, beginner-friendly learning hub for the Stellar ecosy
 
 The project includes a responsive landing page, an interactive testnet explorer, a transaction lifecycle visualizer, a short knowledge check and a public [development roadmap](ROADMAP.md). Open `index.html` locally, or visit the GitHub Pages deployment after Pages is enabled for this repository.
 
-- **Account explorer:** inspect public account balances, sequence number, subentries, signers, trustlines, recent transactions and operations.
+- **Account explorer:** inspect public account balances, sequence number, subentries, signers, trustlines, recent transactions and operations, with paginated transaction history.
 - **Transaction explorer:** inspect transaction status, ledger, fee, source account, memo and included operations.
 - **Transaction visualizer:** step through the lifecycle from building and signing an envelope to network validation and ledger confirmation.
 - **Knowledge check:** answer four beginner questions and get immediate explanations.
@@ -29,7 +29,7 @@ The suggested reading order is in [guides/README.md](guides/README.md).
 
 The explorer queries the public Stellar testnet Horizon API directly from the browser. Account lookups use the account, transaction and operation endpoints; transaction lookups retrieve a transaction and its operations. No backend or API key is required.
 
-The explorer does not submit transactions, connect wallets, or collect secret keys. Testnet data is public and may be delayed by Horizon availability. Reserve figures are estimates; always verify current network parameters before relying on them.
+The explorer retries selected temporary Horizon failures, explains common rate-limit and service errors, and supports loading additional account transactions. Requests time out cleanly and are cancelled when the lookup mode changes. The explorer does not submit transactions, connect wallets, or collect secret keys. Testnet data is public and may be delayed by Horizon availability. Reserve figures are estimates; always verify current network parameters before relying on them.
 
 ## Run locally
 

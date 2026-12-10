@@ -26,7 +26,7 @@ You will need:
 - Stellar CLI.
 - A Stellar testnet account for deployment and invocation.
 
-The exact supported Rust version and target can evolve. Follow the official [Soroban installation guide](https://developers.stellar.org/docs/build/smart-contracts/getting-started/setup) rather than copying old toolchain versions from an outdated tutorial.
+The current official setup guide requires Rust 1.84.0 or newer and the `wasm32v1-none` target. Versions can evolve, so confirm the requirements in the official [Soroban installation guide](https://developers.stellar.org/docs/build/smart-contracts/getting-started/setup).
 
 ## Install the toolchain
 
@@ -52,21 +52,44 @@ The Stellar CLI provides a project initializer. Check the current CLI help if co
 stellar contract init --help
 ```
 
-Follow the official [Hello World contract tutorial](https://developers.stellar.org/docs/build/smart-contracts/getting-started/hello-world) to create the starter project, understand its Rust source, and run its tests.
+Create the starter workspace:
+
+```bash
+stellar contract init soroban-hello-world
+cd soroban-hello-world
+```
+
+The generated workspace includes a `contracts/hello-world` crate with Rust source and tests. Follow the official [Hello World contract tutorial](https://developers.stellar.org/docs/build/smart-contracts/getting-started/hello-world) to understand the current source structure and contract code.
 
 A Soroban contract commonly uses the `soroban-sdk` crate. A minimal contract has an exported contract type and implementation. The official tutorial provides the current complete source, project structure and test harness; use it as the canonical copyable example.
 
 ## Build, test and deploy on testnet
 
-Follow the current official workflow in order:
+From the generated project directory, run the tests and build the optimized WASM artifact:
 
-1. Build the contract to WASM using the generated project's instructions.
-2. Run the contract tests locally.
-3. Configure a dedicated testnet identity with the Stellar CLI.
-4. Fund that testnet identity using the official testnet funding flow.
-5. Deploy the WASM to Stellar testnet.
-6. Save the resulting contract ID.
-7. Invoke a contract method and inspect the simulation result before signing and sending.
+```bash
+cargo test
+stellar contract build
+```
+
+The official guide currently writes the artifact to `target/wasm32v1-none/release/hello_world.wasm`. Then create and fund a dedicated testnet identity:
+
+```bash
+stellar keys generate alice --network testnet --fund
+stellar keys address alice
+```
+
+Deploy the contract:
+
+```bash
+stellar contract deploy \\
+  --wasm target/wasm32v1-none/release/hello_world.wasm \\
+  --source-account alice \\
+  --network testnet \\
+  --alias hello_world
+```
+
+Save the contract ID returned by deployment. Follow the official deploy guide to invoke its methods. Read-only calls can be simulated without submitting a transaction; state-changing calls require an explicit send step.
 
 See the official [Deploy a contract](https://developers.stellar.org/docs/build/smart-contracts/getting-started/deploy-to-testnet) and [Invoke a contract](https://stellar.github.io/js-stellar-sdk/guides/06-invoke-a-contract/) guides for the current commands and JavaScript API.
 

@@ -24,11 +24,11 @@ The first page shows up to six recent transactions. Select **Load more transacti
 
 ### Minimum-balance estimate
 
-The displayed estimate uses the traditional base-reserve calculation:
+The displayed estimate reads `base_reserve_in_stroops` from the live testnet Horizon root and applies the account reserve-unit counters:
 
-`(2 + subentry count) × base reserve`
+`(2 + subentry count + num_sponsoring − num_sponsored) × base reserve`
 
-The current reserve parameter can change, and sponsorship can affect who carries a reserve. Treat the value as an educational estimate, not a spendable-balance guarantee. Check the current network settings and account details before making a transaction.
+The value is still an estimate: sponsorship and protocol rules can affect reserve obligations. It is not a spendable-balance guarantee.
 
 ## Transaction lookup
 

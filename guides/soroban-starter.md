@@ -1,0 +1,97 @@
+# Soroban Starter: Your First Stellar Smart Contract
+
+Soroban is Stellar's smart-contract platform. Soroban contracts are commonly written in Rust and compiled to WebAssembly (WASM). Applications interact with deployed contracts through Soroban RPC.
+
+This guide introduces the toolchain and learning path. It is a setup guide, not a claim that a contract has been deployed from this repository.
+
+## How Soroban differs from classic Stellar operations
+
+Classic Stellar transactions contain operations such as payments and trustline changes. Soroban adds programmable contracts that can store state and execute application logic.
+
+- **Contract:** a program deployed to Stellar.
+- **Contract ID:** a public identifier for a deployed contract, usually beginning with `C`.
+- **Soroban RPC:** the interface applications use to simulate and submit contract calls and retrieve contract-related data.
+- **Simulation:** a preview of a contract transaction that helps determine resource requirements and results before submission.
+- **WASM:** the compiled contract format executed by Soroban.
+
+Horizon remains useful for classic Stellar ledger data. Soroban contract calls use Soroban RPC rather than Horizon's classic transaction endpoints.
+
+## Prerequisites
+
+You will need:
+
+- A computer that can run Rust and the Stellar CLI.
+- Rust toolchain and Cargo.
+- The WebAssembly target supported by the current Soroban toolchain.
+- Stellar CLI.
+- A Stellar testnet account for deployment and invocation.
+
+The exact supported Rust version and target can evolve. Follow the official [Soroban installation guide](https://developers.stellar.org/docs/build/smart-contracts/getting-started/setup) rather than copying old toolchain versions from an outdated tutorial.
+
+## Install the toolchain
+
+Install Rust using the official [rustup instructions](https://www.rust-lang.org/tools/install). Then follow Stellar's current CLI installation instructions:
+
+[Install the Stellar CLI](https://developers.stellar.org/docs/tools/developer-tools).
+
+Once Rust and the CLI are installed, check that the commands are available:
+
+```bash
+rustc --version
+cargo --version
+stellar --version
+```
+
+Use the versions required by the current official Soroban documentation.
+
+## Create a starter contract
+
+The Stellar CLI provides a project initializer. Check the current CLI help if command options change:
+
+```bash
+stellar contract init --help
+```
+
+Follow the official [Hello World contract tutorial](https://developers.stellar.org/docs/build/smart-contracts/getting-started/hello-world) to create the starter project, understand its Rust source, and run its tests.
+
+A Soroban contract commonly uses the `soroban-sdk` crate. A minimal contract has an exported contract type and implementation. The official tutorial provides the current complete source, project structure and test harness; use it as the canonical copyable example.
+
+## Build, test and deploy on testnet
+
+Follow the current official workflow in order:
+
+1. Build the contract to WASM using the generated project's instructions.
+2. Run the contract tests locally.
+3. Configure a dedicated testnet identity with the Stellar CLI.
+4. Fund that testnet identity using the official testnet funding flow.
+5. Deploy the WASM to Stellar testnet.
+6. Save the resulting contract ID.
+7. Invoke a contract method and inspect the simulation result before signing and sending.
+
+See the official [Deploy a contract](https://developers.stellar.org/docs/build/smart-contracts/getting-started/deploy-to-testnet) and [Invoke a contract](https://stellar.github.io/js-stellar-sdk/guides/06-invoke-a-contract/) guides for the current commands and JavaScript API.
+
+## Connect from JavaScript
+
+The JavaScript SDK supports Soroban RPC and contract clients. The official SDK walkthrough demonstrates creating a contract client, simulating a call, and then signing and sending it:
+
+[Invoke a contract with the JavaScript SDK](https://stellar.github.io/js-stellar-sdk/guides/06-invoke-a-contract/).
+
+Use a dedicated testnet keypair. Never paste a secret key into Voltmind, a public issue, a source file or a chat. Keep credentials outside version control.
+
+## Safety checklist
+
+- Work on testnet until you understand the workflow.
+- Use a dedicated test account with no real funds.
+- Review simulation results and transaction details before signing.
+- Never publish secret keys, seed phrases or authentication tokens.
+- Do not assume a successful simulation guarantees later ledger inclusion.
+- Check the current official docs for protocol, SDK and CLI changes.
+
+## Official documentation
+
+- [Soroban documentation](https://developers.stellar.org/docs/build/smart-contracts)
+- [Soroban setup](https://developers.stellar.org/docs/build/smart-contracts/getting-started/setup)
+- [Hello World](https://developers.stellar.org/docs/build/smart-contracts/getting-started/hello-world)
+- [Deploy to testnet](https://developers.stellar.org/docs/build/smart-contracts/getting-started/deploy-to-testnet)
+- [Stellar CLI](https://developers.stellar.org/docs/tools/developer-tools)
+- [JavaScript SDK](https://stellar.github.io/js-stellar-sdk/)

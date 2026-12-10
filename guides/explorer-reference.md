@@ -36,7 +36,7 @@ The current reserve parameter can change, and sponsorship can affect who carries
 2. Paste the transaction hash (64 hexadecimal characters).
 3. Select **Inspect**.
 
-The view displays the transaction's success status, ledger, fee, operation count, creation time, memo, source account and operation details.
+The view displays the transaction's success status, ledger, fee, operation count, creation time, memo, source account and operation details. Available operation fields include sender, recipient, asset, amount, trustline limit, offer information, signer settings and sequence changes. Fields vary by operation type and are shown only when Horizon returns them.
 
 ## Errors and troubleshooting
 

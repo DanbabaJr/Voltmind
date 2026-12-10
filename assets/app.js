@@ -96,7 +96,7 @@
       (txRows ? '<table class="data-table"><thead><tr><th>Transaction</th><th>Created</th><th>Operations</th></tr></thead><tbody>' + txRows + '</tbody></table>' : '<p class="result-address">No transactions found for this account.</p>') +
       '<div class="result-subtitle">RECENT OPERATIONS</div>' +
       (opRows ? '<table class="data-table"><thead><tr><th>Operation</th><th>Status</th><th>Created</th></tr></thead><tbody>' + opRows + '</tbody></table>' : '<p class="result-address">No operations found.</p>') +
-      '<p class="result-address">*Estimate uses a 0.5 XLM base reserve and (2 + subentries) base reserves. Network parameters can change; verify current values before relying on it. Network parameters can change; verify current values before relying on it.</p>' +
+      '<p class="result-address">*Estimate uses a 0.5 XLM base reserve and (2 + subentries) base reserves. Network parameters can change; verify current values before relying on it.</p>' +
       '<a class="result-link" href="https://stellar.expert/explorer/testnet/account/' + encodeURIComponent(publicKey) + '" target="_blank" rel="noreferrer">Open in Stellar Expert ↗</a>';
     results.hidden = false;
     setMessage("Account data loaded from Stellar testnet Horizon.", "success");
@@ -247,4 +247,80 @@
     renderFlow();
   });
   renderFlow();
+
+  const quizQuestions = [
+    { question: "What is XLM on the Stellar network?", options: ["A programming language", "The native asset", "A type of smart contract", "A Stellar account address"], answer: 1, explanation: "XLM is Stellar's native asset. It is used for network fees and minimum balance requirements, and it can also be transferred between accounts." },
+    { question: "Which key is safe to share publicly?", options: ["Secret key", "Recovery phrase", "Public key", "Signing seed"], answer: 2, explanation: "A public key identifies an account and can be shared. Secret keys control signing authority and must remain private." },
+    { question: "What does a trustline allow an account to do?", options: ["Hold a non-native asset", "Create a new ledger", "Skip transaction fees", "Change the network passphrase"], answer: 0, explanation: "A trustline records an account's authorization to hold a particular asset issued by another account." },
+    { question: "What is the relationship between an operation and a transaction?", options: ["They are identical", "A transaction contains one or more operations", "An operation contains many transactions", "A transaction is only a public key"], answer: 1, explanation: "An operation is one action. A transaction packages one or more operations with sequence information, fees and signatures." }
+  ];
+  const quizRoot = document.querySelector("#quiz");
+  if (quizRoot) {
+    let questionIndex = 0;
+    let selectedAnswer = null;
+    let score = 0;
+    let answered = false;
+    const questionEl = document.querySelector("#quiz-question");
+    const optionsEl = document.querySelector("#quiz-options");
+    const feedbackEl = document.querySelector("#quiz-feedback");
+    const checkButton = document.querySelector("#quiz-check");
+    const hintEl = document.querySelector("#quiz-hint");
+    const renderQuestion = () => {
+      const item = quizQuestions[questionIndex];
+      selectedAnswer = null;
+      answered = false;
+      document.querySelector("#quiz-count").textContent = "QUESTION " + (questionIndex + 1) + " OF " + quizQuestions.length;
+      document.querySelector("#quiz-score").textContent = "SCORE " + score + " / " + quizQuestions.length;
+      document.querySelector("#quiz-progress-bar").style.width = (questionIndex / quizQuestions.length * 100) + "%";
+      questionEl.textContent = item.question;
+      optionsEl.innerHTML = item.options.map((option, index) => '<button type="button" class="quiz-option" data-option="' + index + '">' + String.fromCharCode(65 + index) + '. ' + option + '</button>').join("");
+      feedbackEl.hidden = true;
+      feedbackEl.textContent = "";
+      checkButton.disabled = true;
+      checkButton.textContent = "Check answer";
+      hintEl.textContent = "Choose one answer to continue.";
+    };
+    optionsEl.addEventListener("click", (event) => {
+      const button = event.target.closest(".quiz-option");
+      if (!button || answered) return;
+      selectedAnswer = Number(button.dataset.option);
+      optionsEl.querySelectorAll(".quiz-option").forEach((option) => {
+        option.classList.toggle("selected", option === button);
+      });
+      checkButton.disabled = false;
+    });
+    checkButton.addEventListener("click", () => {
+      if (answered) {
+        if (questionIndex === quizQuestions.length - 1) {
+          questionIndex = 0;
+          score = 0;
+          renderQuestion();
+        } else {
+          questionIndex += 1;
+          renderQuestion();
+        }
+        return;
+      }
+      if (selectedAnswer === null) return;
+      const item = quizQuestions[questionIndex];
+      answered = true;
+      const correct = selectedAnswer === item.answer;
+      if (correct) score += 1;
+      optionsEl.querySelectorAll(".quiz-option").forEach((option) => {
+        const optionIndex = Number(option.dataset.option);
+        option.disabled = true;
+        if (optionIndex === item.answer) option.classList.add("correct");
+        else if (optionIndex === selectedAnswer) option.classList.add("incorrect");
+      });
+      feedbackEl.textContent = (correct ? "Correct. " : "Not quite. ") + item.explanation;
+      feedbackEl.className = "quiz-feedback " + (correct ? "correct" : "incorrect");
+      feedbackEl.hidden = false;
+      document.querySelector("#quiz-score").textContent = "SCORE " + score + " / " + quizQuestions.length;
+      document.querySelector("#quiz-progress-bar").style.width = ((questionIndex + 1) / quizQuestions.length * 100) + "%";
+      hintEl.textContent = questionIndex === quizQuestions.length - 1 ? "You have reached the end." : "Answer recorded.";
+      checkButton.textContent = questionIndex === quizQuestions.length - 1 ? "See results / restart" : "Next question";
+    });
+    renderQuestion();
+  }
+
 })();

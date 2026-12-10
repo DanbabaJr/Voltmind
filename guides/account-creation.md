@@ -23,6 +23,8 @@ stellar keys --help
 
 ## Option 2: Generate a keypair with JavaScript
 
+**Environment:** Node.js 22.12.0 or newer and `@stellar/stellar-sdk` 17.5.0. See the [developer example environment](example-environment.md) for the shared version matrix.
+
 Install the SDK in a new project:
 
 ```bash

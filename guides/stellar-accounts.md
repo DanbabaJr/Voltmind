@@ -13,7 +13,7 @@ Contract accounts, which Soroban uses, are different. Their addresses start with
 
 ## Creating and funding an account
 
-Generating a keypair does not create the account on the network. An account must be created on the ledger and funded with at least its required minimum balance. On the test network, you can create and fund a new account for free using Friendbot.
+Generating a keypair does not create the account on the network. An account must be created on the ledger and funded with at least its required minimum balance. On the test network, you can create and fund a new account for free using [Friendbot](https://friendbot.stellar.org/). Enter the account's public key to request test XLM. Friendbot is for testnet only; never use it as a source of real funds.
 
 ## The minimum balance (reserve)
 

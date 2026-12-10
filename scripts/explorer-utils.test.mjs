@@ -54,3 +54,12 @@ test("extracts trustline and nested asset-path details", async () => {
   assert.equal(details.find((item) => item.label === "Asset path").value, '["XLM","USD"]');
   assert.deepEqual(operationDetails({ type: "manage_data" }), [{ label: "Operation type", value: "manage data" }]);
 });
+
+test("calculates minimum balance from live reserve and sponsorship counters", async () => {
+  const { estimateMinimumBalance } = await import("../assets/explorer-utils.mjs");
+  assert.deepEqual(estimateMinimumBalance({ subentry_count: 3, num_sponsoring: 2, num_sponsored: 1 }, "5000000"), {
+    baseReserveXlm: 0.5, reserveUnits: 6, minimumBalanceXlm: 3
+  });
+  assert.equal(estimateMinimumBalance({ subentry_count: 0 }, 0), null);
+  assert.equal(estimateMinimumBalance({ subentry_count: 0 }, "invalid"), null);
+});

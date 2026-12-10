@@ -546,13 +546,19 @@
       xdrMessage.textContent = "Loading the Stellar JavaScript SDK and decoding the envelope…";
       xdrMessage.className = "explorer-message";
       try {
-        stellarSdkPromise ||= import("https://esm.sh/@stellar/stellar-sdk@17.5.0?bundle");
+        if (!stellarSdkPromise) {
+          stellarSdkPromise = import("https://esm.sh/@stellar/stellar-sdk@17.5.0?bundle").catch((error) => {
+            stellarSdkPromise = null;
+            throw error;
+          });
+        }
         const StellarSdk = await stellarSdkPromise;
         const transaction = StellarSdk.TransactionBuilder.fromXdr(encoded, StellarSdk.Networks.TESTNET);
-        const operations = Array.isArray(transaction.operations) ? transaction.operations : [];
+        const displayTransaction = transaction.innerTransaction || transaction;
+        const operations = Array.isArray(displayTransaction.operations) ? displayTransaction.operations : [];
         const feeStroops = Number(transaction.fee);
         const feeXlm = Number.isFinite(feeStroops) ? (feeStroops / 10000000).toFixed(7) : "Unknown";
-        const memo = transaction.memo;
+        const memo = displayTransaction.memo;
         const memoValue = memo?.value == null ? "None" : String(memo.value);
         const operationCards = operations.map((operation, index) => {
           const details = [];

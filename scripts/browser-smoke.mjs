@@ -87,11 +87,12 @@ try {
   console.log("PASS no uncaught browser runtime errors");
 
   const cdnPage = await browser.newPage();
-  await cdnPage.goto("https://cdn.jsdelivr.net/gh/DanbabaJr/Voltmind@main/index.html", {
+  const cdnResponse = await cdnPage.goto("https://raw.githack.com/DanbabaJr/Voltmind/main/index.html", {
     waitUntil: "domcontentloaded",
     timeout: 60000,
   });
-  assert.match(await cdnPage.title(), /Voltmind/, "CDN preview should serve the Voltmind page");
+  console.log("Static mirror response:", cdnResponse?.status(), cdnPage.url(), await cdnPage.title());
+  assert.match(await cdnPage.title(), /Voltmind/, "Static mirror should serve the Voltmind page");
   await cdnPage.locator("#lookup-input").fill("not-a-stellar-key");
   await cdnPage.locator("#lookup-button").click();
   await cdnPage.locator("#explorer-message").filter({ hasText: "That does not look like a Stellar public key" }).waitFor({ timeout: 10000 });
@@ -101,7 +102,7 @@ try {
   }));
   assert.equal(cdnAssets.css, true, "CDN should serve the stylesheet");
   assert.equal(cdnAssets.app, true, "CDN should serve the application module");
-  console.log("PASS public jsDelivr static preview, CSS and JavaScript");
+  console.log("PASS public static mirror, CSS and JavaScript");
   await cdnPage.close();
 } finally {
   await browser.close();

@@ -86,3 +86,14 @@ An unsigned XDR envelope is not proof that a transaction will succeed. Before si
 - [Stellar JavaScript SDK](https://stellar.github.io/js-stellar-sdk/)
 - [Build transactions](https://developers.stellar.org/docs/learn/fundamentals/transactions/operations-and-transactions)
 - [Stellar Laboratory](https://lab.stellar.org)
+
+## Quick check
+
+**Does generating unsigned payment code send a transaction?**
+
+<details>
+<summary>Reveal answer</summary>
+
+No. It only produces code for a transaction that you can review, sign locally and submit yourself.
+
+</details>

@@ -166,3 +166,14 @@ Do not print or log secret keys. Do not hardcode secrets into JavaScript files, 
 - [Trustlines](https://developers.stellar.org/docs/learn/fundamentals/stellar-data-structures/accounts#trustlines)
 - [Stellar JavaScript SDK](https://stellar.github.io/js-stellar-sdk/)
 - [Horizon API](https://developers.stellar.org/docs/data/apis/horizon)
+
+## Quick check
+
+**What must a receiving account do before it can hold an issued asset?**
+
+<details>
+<summary>Reveal answer</summary>
+
+It must establish a trustline to the asset and issuer, subject to the trustline's configured limit.
+
+</details>

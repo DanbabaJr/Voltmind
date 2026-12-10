@@ -1,6 +1,6 @@
 # Guides
 
-Four guides, written to be read in this order. Each one assumes you have read the one before it.
+Five guides, written to be read in this order. Each one assumes you have read the one before it.
 
 ## Reading order
 
@@ -8,8 +8,9 @@ Four guides, written to be read in this order. Each one assumes you have read th
 2. [Stellar Accounts Explained](stellar-accounts.md): keys, how an account is created and funded, and the minimum balance.
 3. [Sending Your First Payment (Testnet)](sending-a-payment.md): a script that moves XLM between two testnet accounts.
 4. [Trustlines Explained](trustlines.md): holding assets other than XLM, and what that costs.
+5. [Stellar Glossary](glossary.md): quick definitions for common protocol, account, asset and transaction terms.
 
-If you only want something running, read 1, 2 and 3 and stop there. Trustlines only matter once you touch an asset that is not XLM.
+If you only want something running, read 1, 2 and 3 and stop there. Trustlines and the glossary are useful reference material as you explore more of Stellar.
 
 ## Adding a guide
 

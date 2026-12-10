@@ -107,3 +107,14 @@ Older examples may show `toXDR()` and `fromXDR()`. Prefer the current names in n
 - [XDR migration guide](https://stellar.github.io/js-stellar-sdk/migration/xdr-migration/)
 - [Stellar protocol XDR definitions](https://github.com/stellar/stellar-xdr)
 - [Stellar Laboratory](https://lab.stellar.org)
+
+## Quick check
+
+**Does decoding transaction XDR authorize or submit a transaction?**
+
+<details>
+<summary>Reveal answer</summary>
+
+No. Decoding only inspects the serialized envelope. Signing and submission are separate actions.
+
+</details>

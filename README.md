@@ -6,7 +6,7 @@ Voltmind is an open-source, beginner-friendly learning hub for the Stellar ecosy
 
 ## Explore Voltmind
 
-The project includes a responsive landing page, an interactive testnet explorer, a transaction lifecycle visualizer, a short knowledge check, a no-signing payment code builder, an in-browser XDR inspector, a thirteen-page documentation library, and a public [development roadmap](ROADMAP.md). Open `index.html` locally, or visit the GitHub Pages deployment after Pages is enabled for this repository.
+The project includes a responsive landing page, an interactive testnet explorer, a transaction lifecycle visualizer, a short knowledge check, a no-signing payment code builder, an in-browser XDR inspector, a twelve-guide documentation library, and a public [development roadmap](ROADMAP.md). Open `index.html` locally, or visit the live [Voltmind site](https://voltmind-danbaba-jr.vercel.app).
 
 - **Account explorer:** inspect public account balances, sequence number, subentries, signers, trustlines, recent transactions and operations, with paginated transaction history.
 - **Transaction explorer:** inspect transaction status, ledger, fee, source account, memo and included operations.
@@ -56,9 +56,9 @@ Opening the page directly as a `file://` URL may work, but using a local web ser
 
 The site is a static website and requires no build step. It is configured for Vercel in [`vercel.json`](vercel.json): the repository root is the site output, clean URLs are enabled, and basic security/cache headers are set.
 
-A GitHub Actions workflow in `.github/workflows/pages.yml` is also ready for GitHub Pages. GitHub Pages setup is currently blocked because the connected GitHub integration cannot create the repository's Pages site (GitHub returns `Resource not accessible by integration`). No public production URL is claimed until a hosting provider confirms a successful deployment.
+The production site is deployed on Vercel and linked to this repository's `main` branch. New commits to `main` are eligible for automatic production deployments. The live site is [voltmind-danbaba-jr.vercel.app](https://voltmind-danbaba-jr.vercel.app).
 
-To publish through Vercel, connect the GitHub repository to the Vercel project and use the repository root as the project root. No framework preset, build command, or separate output directory is required.
+The Vercel project uses the repository root as its static output; no framework preset, build command, or separate output directory is required. A GitHub Actions workflow in `.github/workflows/pages.yml` remains available as an alternate GitHub Pages route, but enabling Pages is currently blocked because the connected GitHub integration cannot create the repository's Pages site (GitHub returns `Resource not accessible by integration`).
 
 ## Contributing
 

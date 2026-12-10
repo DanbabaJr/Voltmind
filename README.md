@@ -6,7 +6,7 @@ Voltmind is an open-source, beginner-friendly learning hub for the Stellar ecosy
 
 ## Explore Voltmind
 
-The project includes a responsive landing page, an interactive testnet explorer, a transaction lifecycle visualizer, a short knowledge check, a no-signing payment code builder, an in-browser XDR inspector, a twelve-guide documentation library, and a public [development roadmap](ROADMAP.md). Open `index.html` locally, or visit the GitHub Pages deployment after Pages is enabled for this repository.
+The project includes a responsive landing page, an interactive testnet explorer, a transaction lifecycle visualizer, a short knowledge check, a no-signing payment code builder, an in-browser XDR inspector, a thirteen-page documentation library, and a public [development roadmap](ROADMAP.md). Open `index.html` locally, or visit the GitHub Pages deployment after Pages is enabled for this repository.
 
 - **Account explorer:** inspect public account balances, sequence number, subentries, signers, trustlines, recent transactions and operations, with paginated transaction history.
 - **Transaction explorer:** inspect transaction status, ledger, fee, source account, memo and included operations.
@@ -32,7 +32,7 @@ The project includes a responsive landing page, an interactive testnet explorer,
 - [Create and Fund an Account](guides/account-creation.md): generate a keypair and fund a new testnet account using the CLI or JavaScript.
 - [Issue a Test Asset](guides/asset-issuance.md): create a trustline and distribute a test asset using the JavaScript SDK.
 
-The complete documentation index, reading order and guide contribution instructions are in [guides/README.md](guides/README.md). Every guide is linked from the website under **Learn by building**.
+The complete documentation index, reading order and guide contribution instructions are in [guides/README.md](guides/README.md). The [developer example environment](guides/example-environment.md) records pinned SDK versions, toolchain prerequisites and expected outcomes. Every guide is linked from the website under **Learn by building**.
 
 ## How the explorer works
 

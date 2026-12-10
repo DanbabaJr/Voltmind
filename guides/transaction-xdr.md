@@ -77,7 +77,6 @@ const transaction = TransactionBuilder.fromXdr(
 console.log("Fee:", transaction.fee);
 console.log("Memo:", transaction.memo);
 console.log("Operations:", transaction.operations.length);
-console.log("Source:", transaction.source);
 ```
 
 Only decode XDR from a source you trust enough to inspect. Decoding does not verify that a transaction is valid, authorized, current, or safe to sign.

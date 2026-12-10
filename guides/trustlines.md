@@ -46,3 +46,14 @@ Set the limit to `"0"`. The account's balance of that asset must be zero first.
 
 - https://developers.stellar.org
 - https://lab.stellar.org
+
+## Quick check
+
+**Why does an account create a trustline before receiving an issued asset?**
+
+<details>
+<summary>Reveal answer</summary>
+
+A trustline records the account's willingness and capacity to hold that asset from its issuer.
+
+</details>

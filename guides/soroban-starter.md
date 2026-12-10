@@ -26,7 +26,7 @@ You will need:
 - Stellar CLI.
 - A Stellar testnet account for deployment and invocation.
 
-The Soroban toolchain evolves. The current upstream hello-world example declares Rust 1.92.0 and `soroban-sdk 30.0.0`; treat the generated project's `Cargo.toml` and official [Soroban installation guide](https://developers.stellar.org/docs/build/smart-contracts/getting-started/setup) as authoritative for your environment.
+The Soroban toolchain evolves. This guide's contract source targets `soroban-sdk 30.0.0`. The Soroban WASM target `wasm32v1-none` is available with Rust 1.84.0 or newer, and SDK v30 requires Stellar CLI 30.0.0 or newer. See the [developer example environment](example-environment.md) and official [Soroban installation guide](https://developers.stellar.org/docs/build/smart-contracts/getting-started/setup) before installing.
 
 ## Install the toolchain
 
@@ -58,7 +58,7 @@ cargo --version
 stellar --version
 ```
 
-Use the versions required by the current official Soroban documentation.
+Use Stellar CLI 30.0.0 or newer with soroban-sdk 30.0.0. The CLI major version must be at least the SDK major version.
 
 ## Create a starter contract
 
@@ -75,7 +75,7 @@ stellar contract init soroban-hello-world
 cd soroban-hello-world
 ```
 
-The generated workspace includes a `contracts/hello_world` crate with Rust source and tests. The following contract mirrors the current official [Stellar Soroban hello-world example](https://github.com/stellar/soroban-examples/tree/main/hello_world). Check the generated `Cargo.toml` for its SDK and Rust versions; the upstream example currently declares `soroban-sdk 30.0.0` and Rust `1.92.0`.
+The generated workspace includes a `contracts/hello_world` crate with Rust source and tests. Ensure its `Cargo.toml` pins `soroban-sdk = "30.0.0"` under `[dependencies]`; the Rust toolchain must support `wasm32v1-none` (Rust 1.84.0 or newer). The following contract follows the official [Stellar Soroban hello-world example](https://github.com/stellar/soroban-examples/tree/main/hello_world).
 
 Replace `contracts/hello_world/src/lib.rs` with:
 
@@ -125,6 +125,8 @@ fn test_hello() {
 The example follows the current upstream test structure. Run the generated workspace tests before building the WASM artifact.
 
 ## Build, test and deploy on testnet
+
+**Expected result:** `cargo test` completes successfully, `stellar contract build` creates `target/wasm32v1-none/release/hello_world.wasm`, and deployment prints a contract ID beginning with `C`. These outcomes depend on the generated workspace and current testnet state; they have not been executed by Voltmind's documentation CI.
 
 From the generated project directory, run the tests and build the optimized WASM artifact:
 

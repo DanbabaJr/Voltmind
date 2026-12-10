@@ -19,3 +19,5 @@ jobs:
         uses: DavidAnson/markdownlint-cli2-action@v20
         with:
           globs: "**/*.md"
+      - name: Check site JavaScript syntax
+        run: node --check assets/app.js

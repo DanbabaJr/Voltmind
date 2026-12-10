@@ -6,7 +6,7 @@ Voltmind is an open-source, beginner-friendly learning hub for the Stellar ecosy
 
 ## Explore Voltmind
 
-The project includes a responsive landing page and an interactive testnet explorer. Open `index.html` locally, or visit the GitHub Pages deployment once it is enabled for this repository.
+The project includes a responsive landing page, an interactive testnet explorer and a public [development roadmap](ROADMAP.md). Open `index.html` locally, or visit the GitHub Pages deployment once it is enabled for this repository.
 
 - **Account explorer:** inspect public account balances, sequence number, subentries, signers, trustlines, recent transactions and operations.
 - **Transaction explorer:** inspect transaction status, ledger, fee, source account, memo and included operations.

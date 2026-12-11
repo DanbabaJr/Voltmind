@@ -48,7 +48,7 @@ Voltmind is being built as a practical entry point to Stellar: learn the concept
 - [x] Add a Vercel static-site configuration with root output, clean URLs and basic security/cache headers.
 - [x] Keep the GitHub Pages workflow ready as a second deployment route.
 - [x] Connect the repository to the Vercel project `voltmind` and enable Git-linked deployments from `main`.
-- [x] Deploy the production site and verify Vercel reports the deployment as `READY` with the public alias `https://voltmind-danbaba-jr.vercel.app`.
+- [x] Deploy the production site and verify Vercel reports the deployment as `READY` with the public alias `https://voltmind-gamma.vercel.app`.
 - [ ] Optionally enable GitHub Pages as a secondary hosting route when the GitHub integration has Pages administration permission. GitHub currently rejects Pages creation with `Resource not accessible by integration`.
 
 ## Project principles

@@ -58,7 +58,7 @@ The site is a static website and requires no build step. It is configured for Ve
 
 The production site is deployed on Vercel and linked to this repository's `main` branch. New commits to `main` are eligible for automatic production deployments. The live site is [voltmind-gamma.vercel.app](https://voltmind-gamma.vercel.app).
 
-The Vercel project uses the repository root as its static output; no framework preset, build command, or separate output directory is required. A GitHub Actions workflow in `.github/workflows/pages.yml` remains available as an alternate GitHub Pages route, but enabling Pages is currently blocked because the connected GitHub integration cannot create the repository's Pages site (GitHub returns `Resource not accessible by integration`).
+The Vercel project uses the repository root as its static output; no framework preset, build command, or separate output directory is required. GitHub Pages is also live as a secondary host: the workflow in `.github/workflows/pages.yml` publishes the repository root to [danbabajr.github.io/Voltmind](https://danbabajr.github.io/Voltmind) on every push to `main` and on manual `workflow_dispatch`, serving the same static files as the primary Vercel site.
 
 ## Contributing
 
